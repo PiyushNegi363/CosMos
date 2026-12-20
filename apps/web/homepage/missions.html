@@ -3,149 +3,299 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Humanity's Journey | The CosMos</title>
-  
-  <link rel="stylesheet" href="main.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Space Missions | CosMos</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  
-  <!-- Core Scripts -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="main.css?v=7">
+
   <script src="../assets/js/seo.js" defer></script>
   <script src="errorHandler.js" defer></script>
-  <script src="../assets/js/components.js" defer></script>
-  
+  <script src="../assets/js/components.js?v=3" defer></script>
+
   <style>
-    .missions-hero {
-      background: radial-gradient(circle at center top, rgba(125, 211, 252, 0.15) 0%, transparent 60%);
+    .mission-bento-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .mission-bento-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+    .mission-bento-copy {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .archive-plate {
+      display: grid;
+      grid-template-columns: 280px 1fr 290px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .archive-plate + .archive-plate {
+      margin-top: 1.25rem;
+    }
+    .archive-photo {
+      background: #000;
+      border-right: 1px solid var(--border);
+      min-height: 190px;
+    }
+    .archive-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .archive-body {
+      padding: 1.6rem 1.75rem;
+      display: flex;
       flex-direction: column;
-      text-align: center;
-      padding-top: 180px;
-      min-height: 60vh;
+      justify-content: center;
     }
-    .missions-timeline-section {
-      padding: 60px 2rem 120px 2rem;
-    }
-    .mission-year {
-      color: var(--accent1);
-      font-family: var(--font-heading);
-      font-size: 1.2rem;
-      font-weight: 700;
+    .archive-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
       margin-bottom: 0.5rem;
-      letter-spacing: 2px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
     }
-    /* Enhance the existing timeline for the missions page */
-    .timeline { margin-top: 4rem; }
-    .timeline-content h3 { font-size: 2rem; margin-bottom: 1rem; color: #fff; }
-    .timeline-content p { font-size: 1.1rem; line-height: 1.7; color: rgba(255, 255, 255, 0.75); }
-    .timeline-icon i { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+    .archive-idx {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .archive-year {
+      color: var(--text-dim);
+    }
+    .archive-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.55rem;
+    }
+    .archive-body p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .archive-specs {
+      border-left: 1px solid var(--border);
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @media (max-width: 1024px) {
+      .archive-plate {
+        grid-template-columns: 240px 1fr;
+      }
+      .archive-specs {
+        grid-column: span 2;
+        border-left: none;
+        border-top: 1px solid var(--border);
+      }
+    }
+    @media (max-width: 720px) {
+      .archive-plate {
+        grid-template-columns: 1fr;
+      }
+      .archive-photo {
+        height: 200px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .archive-specs {
+        grid-column: span 1;
+      }
+    }
   </style>
 </head>
 <body>
-
-  <!-- Top Navigation (Dynamic) -->
   <div id="nav-placeholder"></div>
 
-  <header class="hero missions-hero animate-on-scroll">
-    <div class="hero-content">
-      <h1>Humanity's <br><span class="gradient-text">Journey</span></h1>
-      <p class="hero-desc">We are explorers by nature. Trace the majestic timeline of human civilization reaching toward the stars, from our first lunar footsteps to peering at the dawn of the universe.</p>
-    </div>
+  <header class="page-hero">
+    <span class="eyebrow">Archive // Historic &amp; Active Missions (1969–2026)</span>
+    <h1>Spaceflight Chronology</h1>
+    <p class="hero-desc">Landmark spacecraft and observatories from Apollo 11 and Voyager 1's one-light-day milestone to Artemis II, Europa Clipper, and Vera C. Rubin Observatory.</p>
   </header>
 
-  <section class="missions-timeline-section panel">
-    <div class="timeline">
-      
-      <!-- Apollo 11 -->
-      <div class="timeline-item left animate-on-scroll item-with-image">
-        <div class="timeline-icon" style="background: linear-gradient(135deg, #1e3a8a, #3b82f6);"><i class="fa-solid fa-moon"></i></div>
-        <div class="timeline-content">
-          <div class="mission-year">1969</div>
-          <h3>Apollo 11</h3>
-          <p>Commander Neil Armstrong and lunar module pilot Buzz Aldrin formed the American crew that landed the Apollo Lunar Module Eagle. For the first time in billions of years, a species stepped foot onto another celestial body.</p>
-        </div>
-        <div class="timeline-img">
-          <img src="image/wp4138435.jpg" alt="Apollo 11 Moon Landing">
-        </div>
+  <section class="panel">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Highlight Strip // 2024–2026</span>
+        <h2>Active Deep-Space Milestones</h2>
       </div>
-
-      <!-- Voyager Probes -->
-      <div class="timeline-item right animate-on-scroll item-with-image">
-        <div class="timeline-icon" style="background: linear-gradient(135deg, #b45309, #f59e0b);"><i class="fa-solid fa-satellite-dish"></i></div>
-        <div class="timeline-content">
-          <div class="mission-year">1977</div>
-          <h3>The Voyager Probes</h3>
-          <p>Voyager 1 and 2 were launched to take advantage of a favorable planetary alignment of the outer planets. They are now the farthest human-made objects in existence, currently drifting through interstellar space carrying the Golden Record—a message from humanity to the cosmos.</p>
-        </div>
-        <div class="timeline-img">
-          <img src="image/1_Voyager_artist_concept.jpg" alt="Voyager Artist Concept">
-        </div>
-      </div>
-
-      <!-- Hubble -->
-      <div class="timeline-item left animate-on-scroll item-with-image">
-        <div class="timeline-icon" style="background: linear-gradient(135deg, #4c1d95, #8b5cf6);"><i class="fa-solid fa-eye"></i></div>
-        <div class="timeline-content">
-          <div class="mission-year">1990</div>
-          <h3>Hubble Space Telescope</h3>
-          <p>Launched into low Earth orbit, Hubble remains one of the largest and most versatile telescopes ever built. Its breathtaking visible-light images revolutionized astronomy, allowing humanity to see deep into galaxies billions of light-years away.</p>
-        </div>
-        <div class="timeline-img">
-          <img src="image/hubble-space-telescope-hst-6.webp" alt="Hubble Space Telescope">
-        </div>
-      </div>
-
-      <!-- Cassini -->
-      <div class="timeline-item right animate-on-scroll item-with-image">
-        <div class="timeline-icon" style="background: linear-gradient(135deg, #14532d, #22c55e);"><i class="fa-solid fa-ring"></i></div>
-        <div class="timeline-content">
-          <div class="mission-year">1997 - 2017</div>
-          <h3>Cassini-Huygens</h3>
-          <p>A collaborative mission to study Saturn and its complex system of rings and moons. It completed a legendary 20-year mission before deliberately plunging into Saturn's atmosphere to protect the potentially habitable moons, Enceladus and Titan.</p>
-        </div>
-        <div class="timeline-img">
-          <img src="image/cassini_banner_final.jpg" alt="Cassini-Huygens Mission">
-        </div>
-      </div>
-
-      <!-- James Webb -->
-      <div class="timeline-item left animate-on-scroll item-with-image">
-        <div class="timeline-icon" style="background: linear-gradient(135deg, #9f1239, #f43f5e);"><i class="fa-solid fa-hexagon-nodes"></i></div>
-        <div class="timeline-content">
-          <div class="mission-year">2021</div>
-          <h3>James Webb Space Telescope</h3>
-          <p>The JWST is the most powerful telescope ever launched. Using infrared astronomy, its massive golden honey-comb mirrors can peer through thick dust clouds, looking back in time to capture light from the very first galaxies formed after the Big Bang.</p>
-        </div>
-        <div class="timeline-img">
-          <img src="image/right.jpg" alt="James Webb Space Telescope">
-        </div>
-      </div>
-
+      <p>Recent crewed flights, sample returns, planetary flybys, and wide-field surveys.</p>
     </div>
+
+    <div class="bento-grid" style="margin-bottom: 3.5rem;">
+      <article class="bento-card bento-span-7 bento-row-2">
+        <div>
+          <div class="mission-bento-head">
+            <span class="eyebrow" style="margin:0;">April 2026 &amp; June 2024</span>
+            <span class="bento-badge accent">Lunar Milestones</span>
+          </div>
+          <h3 class="mission-bento-title">Artemis II &amp; Chang'e 6</h3>
+          <p class="mission-bento-copy">NASA/CSA's Artemis II (April 1–10, 2026) carried four astronauts on a 10-day free-return trajectory around the Moon, exceeding Apollo 13's human distance mark. Earlier in June 2024, CNSA's Chang'e 6 executed humanity's first lunar far-side sample return from the South Pole–Aitken basin.</p>
+        </div>
+        <div class="spec-strip-4">
+          <div class="spec-cell"><span>Artemis II Crew</span><strong>4 Astronauts</strong></div>
+          <div class="spec-cell"><span>Apogee Distance</span><strong>~370,000+ km</strong></div>
+          <div class="spec-cell"><span>Chang'e 6 Return</span><strong class="accent">1,935 g Basalt</strong></div>
+          <div class="spec-cell"><span>Basin Target</span><strong>SPA Far-Side</strong></div>
+        </div>
+      </article>
+
+      <article class="bento-card bento-span-5">
+        <div>
+          <div class="mission-bento-head">
+            <span class="eyebrow" style="margin:0;">Dec 2026 Earth Assist</span>
+            <span class="bento-badge">NASA / JPL</span>
+          </div>
+          <h3 class="mission-bento-title" style="font-size:1.45rem;">Europa Clipper</h3>
+          <p class="mission-bento-copy">Launched October 2024 on Falcon Heavy; completed Mars (Mar 2025) and Earth (Dec 2026) gravity assists en route to characterize Europa's subsurface ocean.</p>
+        </div>
+        <div class="spec-strip-3">
+          <div class="spec-cell"><span>Radar Band</span><strong>9–60 MHz</strong></div>
+          <div class="spec-cell"><span>Flybys</span><strong>49 Planned</strong></div>
+          <div class="spec-cell"><span>Arrival</span><strong class="accent">Apr 2030</strong></div>
+        </div>
+      </article>
+
+      <article class="bento-card bento-span-5">
+        <div>
+          <div class="mission-bento-head">
+            <span class="eyebrow" style="margin:0;">June 2026 Survey Start</span>
+            <span class="bento-badge">Cerro Pachon</span>
+          </div>
+          <h3 class="mission-bento-title" style="font-size:1.45rem;">Vera C. Rubin Observatory</h3>
+          <p class="mission-bento-copy">Inaugurated its 10-year Legacy Survey of Space and Time (LSST), mapping the southern sky with the largest digital camera built for astronomy.</p>
+        </div>
+        <div class="spec-strip-3">
+          <div class="spec-cell"><span>Camera</span><strong class="accent">3,200 MP</strong></div>
+          <div class="spec-cell"><span>Aperture</span><strong>8.4 m</strong></div>
+          <div class="spec-cell"><span>Survey Span</span><strong>10 Years</strong></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Archival Plates // 1969 — 2026</span>
+        <h2>Foundational Missions</h2>
+      </div>
+      <p>Five landmark spacecraft and space observatories across half a century of exploration.</p>
+    </div>
+
+    <article class="archive-plate">
+      <div class="archive-photo">
+        <img src="image/wp4138435.jpg" alt="Apollo 11 Moon Landing">
+      </div>
+      <div class="archive-body">
+        <div class="archive-meta"><span class="archive-idx">01</span><span class="archive-year">July 1969 // Mare Tranquillitatis</span></div>
+        <h3>Apollo 11</h3>
+        <p>Commander Neil Armstrong and Buzz Aldrin landed Lunar Module Eagle on the Sea of Tranquility while Michael Collins orbited overhead, returning the first lunar rocks to Earth.</p>
+      </div>
+      <div class="archive-specs">
+        <div class="spec-table">
+          <div class="spec-row"><span>Vehicle</span><strong>Saturn V</strong></div>
+          <div class="spec-row"><span>Samples Returned</span><strong class="accent">21.55 kg</strong></div>
+          <div class="spec-row"><span>EVA Duration</span><strong>2h 31m 40s</strong></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="archive-plate">
+      <div class="archive-photo">
+        <img src="image/1_Voyager_artist_concept.jpg" alt="Voyager Artist Concept">
+      </div>
+      <div class="archive-body">
+        <div class="archive-meta"><span class="archive-idx">02</span><span class="archive-year">1977 – Active // Interstellar Medium</span></div>
+        <h3>Voyager 1 &amp; 2</h3>
+        <p>Both spacecraft remain active in interstellar space. On November 18, 2026, Voyager 1 became the first human-made object to reach one light-day from Earth (~173.5 AU).</p>
+      </div>
+      <div class="archive-specs">
+        <div class="spec-table">
+          <div class="spec-row"><span>Voyager 1</span><strong class="accent">~173.5 AU (1 ld)</strong></div>
+          <div class="spec-row"><span>Voyager 2</span><strong>~145.5 AU</strong></div>
+          <div class="spec-row"><span>Signal Delay (V1)</span><strong>~24h 02m</strong></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="archive-plate">
+      <div class="archive-photo">
+        <img src="image/hubble-space-telescope-hst-6.webp" alt="Hubble Space Telescope">
+      </div>
+      <div class="archive-body">
+        <div class="archive-meta"><span class="archive-idx">03</span><span class="archive-year">1990 – Active // Low Earth Orbit</span></div>
+        <h3>Hubble Space Telescope</h3>
+        <p>Operating above Earth's atmosphere across UV, visible, and near-infrared bands, Hubble anchored measurements of cosmic expansion and deep-field galaxy evolution.</p>
+      </div>
+      <div class="archive-specs">
+        <div class="spec-table">
+          <div class="spec-row"><span>Primary Mirror</span><strong>2.4 m</strong></div>
+          <div class="spec-row"><span>Altitude</span><strong>~535 km</strong></div>
+          <div class="spec-row"><span>Observations</span><strong class="accent">1.6M+</strong></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="archive-plate">
+      <div class="archive-photo">
+        <img src="image/cassini_banner_final.jpg" alt="Cassini-Huygens Mission">
+      </div>
+      <div class="archive-body">
+        <div class="archive-meta"><span class="archive-idx">04</span><span class="archive-year">1997 – 2017 // Saturnian System</span></div>
+        <h3>Cassini-Huygens</h3>
+        <p>Across 13 years in Saturn orbit, Cassini mapped ring resonance waves, detected cryovolcanic plumes on Enceladus, and deployed Huygens onto Titan's surface.</p>
+      </div>
+      <div class="archive-specs">
+        <div class="spec-table">
+          <div class="spec-row"><span>Orbits Completed</span><strong class="accent">293</strong></div>
+          <div class="spec-row"><span>Lander Target</span><strong>Titan (2005)</strong></div>
+          <div class="spec-row"><span>Mission End</span><strong>Grand Finale</strong></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="archive-plate">
+      <div class="archive-photo">
+        <img src="image/right.jpg" alt="James Webb Space Telescope">
+      </div>
+      <div class="archive-body">
+        <div class="archive-meta"><span class="archive-idx">05</span><span class="archive-year">2021 – Active // Sun-Earth L2</span></div>
+        <h3>James Webb Space Telescope</h3>
+        <p>At Sun-Earth L2, JWST confirmed spectroscopic redshift MoM-z14 (z = 14.44) and measured CO / CO₂ secondary atmospheres over 55 Cancri e's magma ocean.</p>
+      </div>
+      <div class="archive-specs">
+        <div class="spec-table">
+          <div class="spec-row"><span>Primary Mirror</span><strong>6.5 m Gold-Beryllium</strong></div>
+          <div class="spec-row"><span>Record Galaxy</span><strong class="accent">MoM-z14 (z=14.44)</strong></div>
+          <div class="spec-row"><span>Orbit</span><strong>Sun–Earth L2</strong></div>
+        </div>
+      </div>
+    </article>
+
   </section>
 
-  <!-- Mega Footer (Dynamic) -->
   <div id="footer-placeholder"></div>
-
-  <script>
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-
-    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
-    
-    setTimeout(() => {
-      document.querySelectorAll('.animate-on-scroll').forEach(el => {
-        if(el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
-      });
-    }, 100);
-  </script>
-  <script src="nav.js"></script>
 </body>
 </html>

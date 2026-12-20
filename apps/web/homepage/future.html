@@ -3,213 +3,146 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Future of Humanity | The CosMos</title>
-  
-  <link rel="stylesheet" href="main.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Orbital Engineering Concepts | CosMos</title>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.150.1/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.150.1/examples/jsm/"
+      }
+    }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Courier+Prime&display=swap" rel="stylesheet">
-  
-  <!-- Core Scripts -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="main.css?v=7">
+
   <script src="../assets/js/seo.js" defer></script>
   <script src="errorHandler.js" defer></script>
-  <script src="../assets/js/components.js" defer></script>
-  
-  <style>
-    .future-hero {
-      background: radial-gradient(circle at center, rgba(14, 165, 233, 0.15) 0%, transparent 60%);
-      flex-direction: column;
-      text-align: center;
-      padding-top: 180px;
-      min-height: 50vh;
-    }
-    
-    .blueprints-container {
-      max-width: 1200px;
-      margin: 0 auto 100px auto;
-      padding: 0 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 6rem;
-    }
-    
-    .blueprint-card {
-      display: flex;
-      align-items: center;
-      gap: 4rem;
-      background: rgba(8, 47, 73, 0.3);
-      border: 1px solid rgba(14, 165, 233, 0.3);
-      border-radius: 4px;
-      padding: 3rem;
-      backdrop-filter: blur(10px);
-      box-shadow: inset 0 0 50px rgba(14, 165, 233, 0.1);
-      position: relative;
-    }
-    
-    /* Grid background to look like a blueprint */
-    .blueprint-card::before {
-      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-      background-image: linear-gradient(rgba(14, 165, 233, 0.1) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(14, 165, 233, 0.1) 1px, transparent 1px);
-      background-size: 20px 20px;
-      z-index: -1; pointer-events: none; border-radius: 4px;
-    }
-    
-    .blueprint-card:nth-child(even) { flex-direction: row-reverse; }
-
-    .concept-info { flex: 1; }
-    .concept-info h2 { font-family: var(--font-heading); font-size: 2.5rem; margin-bottom: 0.5rem; color: #bae6fd; letter-spacing: 1px; text-transform: uppercase; }
-    .concept-info .classification { color: #38bdf8; font-family: 'Courier Prime', monospace; font-size: 1rem; margin-bottom: 1.5rem; background: rgba(14, 165, 233, 0.2); padding: 4px 10px; display: inline-block; border-left: 3px solid #38bdf8; }
-    .concept-info p { color: rgba(255,255,255,0.7); font-size: 1.1rem; line-height: 1.7; }
-    
-    .blueprint-visual { flex: 1; display: flex; justify-content: center; align-items: center; height: 350px; position: relative; }
-    
-    /* CSS Blueprint: Mars Dome */
-    .bp-dome {
-      width: 250px; height: 125px;
-      border: 2px dashed #38bdf8;
-      border-top-left-radius: 250px; border-top-right-radius: 250px;
-      position: relative;
-      border-bottom: 2px solid #38bdf8;
-    }
-    .bp-dome::before {
-      content: ''; position: absolute; bottom: 0; left: 50%; width: 60%; height: 80%;
-      transform: translateX(-50%);
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      border-top-left-radius: 100px; border-top-right-radius: 100px;
-    }
-    .bp-dome::after {
-      content: 'HABITAT 01'; position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%);
-      font-family: 'Courier Prime', monospace; color: #38bdf8; font-size: 0.8rem;
-    }
-
-    /* CSS Blueprint: Generation Ship */
-    .bp-ship {
-      width: 300px; height: 60px;
-      border: 2px solid #38bdf8;
-      border-radius: 30px;
-      position: relative;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .bp-ship::before {
-      content: ''; position: absolute; width: 200px; height: 120px;
-      border: 1px dashed rgba(56, 189, 248, 0.5); border-radius: 50%;
-      animation: spin 10s linear infinite;
-    }
-    .bp-ship::after {
-      content: 'ROTATING GRAVITY RING'; position: absolute; bottom: -50px; left: 50%; transform: translateX(-50%);
-      font-family: 'Courier Prime', monospace; color: #38bdf8; font-size: 0.8rem;
-    }
-
-    /* CSS Blueprint: Dyson Sphere */
-    .bp-dyson {
-      width: 200px; height: 200px;
-      position: relative;
-      display: flex; justify-content: center; align-items: center;
-    }
-    .bp-dyson .star {
-      width: 50px; height: 50px; border-radius: 50%; background: #fbbf24; box-shadow: 0 0 30px #fbbf24;
-    }
-    .bp-dyson .panel-ring-1 {
-      position: absolute; width: 140px; height: 140px; border: 2px dashed #38bdf8; border-radius: 50%;
-      animation: spin 15s linear infinite;
-    }
-    .bp-dyson .panel-ring-2 {
-      position: absolute; width: 220px; height: 220px; border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 50%;
-      transform: rotateX(60deg) rotateY(30deg);
-      animation: spin3D 8s linear infinite;
-    }
-    .bp-dyson::after {
-      content: 'MEGASTRUCTURE TYPE-II'; position: absolute; bottom: -40px; left: 50%; transform: translateX(-50%);
-      font-family: 'Courier Prime', monospace; color: #38bdf8; font-size: 0.8rem; white-space: nowrap;
-    }
-
-    @keyframes spin { 100% { transform: rotate(360deg); } }
-    @keyframes spin3D { 100% { transform: rotateX(60deg) rotateY(30deg) rotateZ(360deg); } }
-
-    @media (max-width: 900px) {
-      .blueprint-card, .blueprint-card:nth-child(even) { flex-direction: column; text-align: center; }
-      .blueprint-visual { height: 250px; margin-top: 2rem; }
-    }
-  </style>
+  <script src="../assets/js/components.js?v=3" defer></script>
 </head>
 <body>
-
-  <!-- Top Navigation (Dynamic) -->
   <div id="nav-placeholder"></div>
 
-  <header class="hero future-hero animate-on-scroll">
-    <div class="hero-content">
-      <h1>Future of <br><span class="gradient-text" style="background: linear-gradient(135deg, #38bdf8, #0ea5e9); -webkit-background-clip: text; background-clip: text;">Humanity</span></h1>
-      <p class="hero-desc">The Earth is the cradle of humanity, but one cannot live in a cradle forever. Explore the theoretical engineering blueprints required for humanity to become a multi-planetary, and eventually interstellar, civilization.</p>
-    </div>
+  <header class="page-hero">
+    <span class="eyebrow">Speculative Engineering // Off-World Systems</span>
+    <h1>Future Concepts</h1>
+    <p class="hero-desc">Active 2026 spaceflight architecture shifts paired with interactive 3D models of long-horizon off-world habitats and propulsion systems.</p>
   </header>
 
-  <section class="blueprints-container">
-    
-    <!-- Mars Colonization -->
-    <div class="blueprint-card animate-on-scroll">
-      <div class="concept-info">
-        <div class="classification">PROJECT: ARES-1 (PLANETARY)</div>
-        <h2>Martian Bio-Domes</h2>
-        <p>Before leaving the solar system, humanity must learn to survive off-world. Early Martian habitats will likely consist of pressurized bio-domes built partially underground or covered in regolith to shield colonists from brutal solar radiation and micro-meteorites. Inside, closed-loop hydroponic ecosystems will generate oxygen and food.</p>
+  <section class="panel">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Program Status // 2026 Baseline</span>
+        <h2>Active Spaceflight &amp; Architecture Shifts</h2>
       </div>
-      <div class="blueprint-visual">
-        <div class="bp-dome"></div>
-      </div>
+      <p>Near-term launch vehicle recovery and lunar/Mars program revisions shaping off-world infrastructure.</p>
     </div>
 
-    <!-- Generation Ships -->
-    <div class="blueprint-card animate-on-scroll">
-      <div class="concept-info">
-        <div class="classification">PROJECT: VOYAGER-PROXIMA (INTERSTELLAR)</div>
-        <h2>Generation Ships</h2>
-        <p>Current propulsion systems are too slow to reach other stars within a human lifetime. A theoretical solution is the Generation Ship—a massive, self-sustaining interstellar ark. It would utilize giant rotating rings to simulate Earth's 1G gravity via centrifugal force. The original crew would never see the destination; their distant descendants would be the ones to finally arrive at Alpha Centauri.</p>
+    <div class="bento-grid" style="margin-bottom: 3.5rem;">
+      <div class="bento-card bento-span-7">
+        <div>
+          <span class="eyebrow">Flight 15 // Nov 13, 2026</span>
+          <h3 style="font-family:var(--font-display);font-size:1.55rem;font-weight:500;margin-bottom:0.5rem;">Starship Upper-Stage Tower Catch</h3>
+          <p style="font-size:0.95rem;color:var(--text-muted);line-height:1.65;">Following orbital deployment on Flight 14, SpaceX Block 3 Starship upper stage (Ship 42) completed the first tower catch recovery at Starbase, advancing full-stack reusability.</p>
+        </div>
       </div>
-      <div class="blueprint-visual">
-        <div class="bp-ship"></div>
+      <div class="bento-card bento-span-5">
+        <div>
+          <span class="eyebrow">Artemis III // Jun 2027 Target</span>
+          <h3 style="font-family:var(--font-display);font-size:1.45rem;font-weight:500;margin-bottom:0.5rem;">Earth-Orbit Docking Pivot</h3>
+          <p style="font-size:0.95rem;color:var(--text-muted);line-height:1.65;">Following Artemis II's April 2026 crewed lunar flyby, NASA re-baselined Artemis III as an Earth-orbit rendezvous and docking demonstration between Orion and commercial lunar landers.</p>
+        </div>
       </div>
-    </div>
-
-    <!-- Dyson Sphere -->
-    <div class="blueprint-card animate-on-scroll">
-      <div class="concept-info">
-        <div class="classification">PROJECT: HELIOS-OMEGA (STELLAR)</div>
-        <h2>The Dyson Sphere</h2>
-        <p>A civilization's energy needs grow exponentially. A Kardashev Type-II civilization is defined by its ability to harness the total energy output of its host star. A Dyson Sphere or Dyson Swarm is a theoretical megastructure that completely encompasses a star like the Sun with millions of solar-harvesting satellites, providing near-infinite energy for galactic expansion.</p>
+      <div class="bento-card bento-span-5">
+        <div>
+          <span class="eyebrow">Lunar Architecture // Surface-First</span>
+          <h3 style="font-family:var(--font-display);font-size:1.45rem;font-weight:500;margin-bottom:0.5rem;">Lunar Gateway Paused</h3>
+          <p style="font-size:0.95rem;color:var(--text-muted);line-height:1.65;">NASA sidelined near-term Lunar Gateway deployment to prioritize surface-first lunar South Pole infrastructure, power systems, and habitat architecture.</p>
+        </div>
       </div>
-      <div class="blueprint-visual">
-        <div class="bp-dyson">
-          <div class="star"></div>
-          <div class="panel-ring-1"></div>
-          <div class="panel-ring-2"></div>
+      <div class="bento-card bento-span-7">
+        <div>
+          <span class="eyebrow">Mars Exploration // Program Shift</span>
+          <h3 style="font-family:var(--font-display);font-size:1.55rem;font-weight:500;margin-bottom:0.5rem;">Mars Sample Return Canceled</h3>
+          <p style="font-size:0.95rem;color:var(--text-muted);line-height:1.65;">The original multi-mission NASA–ESA Mars Sample Return campaign was canceled due to $8B–$11B cost projections; Perseverance continues caching samples on Mars.</p>
         </div>
       </div>
     </div>
 
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Long-Horizon Engineering</span>
+        <h2>Theoretical Off-World Concepts</h2>
+      </div>
+    </div>
+
+    <article class="bento-row-split">
+      <div class="aperture-frame">
+        <div class="model-viewport" data-model="mars-dome"></div>
+        <span class="aperture-tag-tr">Concept 01 // Planetary Surface</span>
+        <span class="aperture-tag-bl">Interactive WebGL // Drag to Orbit</span>
+      </div>
+      <div class="spec-pane">
+        <div>
+          <span class="eyebrow">Subsurface &amp; Regolith-Shielded</span>
+          <h2>Martian Pressurized Habitats</h2>
+          <p>To mitigate galactic cosmic radiation and micrometeoroid impacts on Mars, early habitats would pair pressurized rigid shells with sintered regolith shielding and closed-loop hydroponic life support.</p>
+        </div>
+        <div class="spec-table">
+          <div class="spec-row"><span>Surface Gravity</span><strong>0.38 g (3.7 m/s²)</strong></div>
+          <div class="spec-row"><span>Radiation Shielding</span><strong class="accent">Sintered Regolith</strong></div>
+          <div class="spec-row"><span>Mean Temp</span><strong>-65 °C Ambient</strong></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="bento-row-split">
+      <div class="aperture-frame">
+        <div class="model-viewport" data-model="generation-ship"></div>
+        <span class="aperture-tag-tr">Concept 02 // Interstellar Transit</span>
+        <span class="aperture-tag-bl">Interactive WebGL // Drag to Orbit</span>
+      </div>
+      <div class="spec-pane">
+        <div>
+          <span class="eyebrow">Closed-Ecology Rotating Ark</span>
+          <h2>Generation Vessels</h2>
+          <p>Without relativistic propulsion, multi-light-year crossings span centuries. Generation architectures combine closed ecological recycling with counter-rotating habitats to provide continuous centrifugal gravity.</p>
+        </div>
+        <div class="spec-table">
+          <div class="spec-row"><span>Gravity Mechanism</span><strong class="accent">Counter-Rotating Torus</strong></div>
+          <div class="spec-row"><span>Biosphere</span><strong>Closed Ecological Loop</strong></div>
+          <div class="spec-row"><span>Transit Horizon</span><strong>Centuries // Sub-Relativistic</strong></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="bento-row-split">
+      <div class="aperture-frame">
+        <div class="model-viewport" data-model="dyson-swarm"></div>
+        <span class="aperture-tag-tr">Concept 03 // Stellar Harvesting</span>
+        <span class="aperture-tag-bl">Interactive WebGL // Drag to Orbit</span>
+      </div>
+      <div class="spec-pane">
+        <div>
+          <span class="eyebrow">Kardashev Type-II Array</span>
+          <h2>Dyson Swarm</h2>
+          <p>Rather than a rigid shell, a Dyson Swarm comprises independent solar-collecting satellites in dense heliocentric orbits, intercepting a substantial fraction of a star's radiative output to power industrial computation or propulsion.</p>
+        </div>
+        <div class="spec-table">
+          <div class="spec-row"><span>Architecture</span><strong class="accent">Orbital Collector Swarm</strong></div>
+          <div class="spec-row"><span>Solar Luminosity</span><strong>~3.83 × 10²⁶ W Scale</strong></div>
+          <div class="spec-row"><span>Classification</span><strong>Kardashev Type II</strong></div>
+        </div>
+      </div>
+    </article>
+
   </section>
 
-  <!-- Mega Footer (Dynamic) -->
   <div id="footer-placeholder"></div>
-
-  <script>
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-
-    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
-    setTimeout(() => {
-      document.querySelectorAll('.animate-on-scroll').forEach(el => {
-        if(el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
-      });
-    }, 100);
-  </script>
-  <!-- nav.js removed as logic is in components.js -->
+  <script type="module" src="futureModels.js?v=2"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>The CosMos</title>
+  <title>CosMos | Astronomical Almanac</title>
 
   <script type="importmap">
     {
@@ -13,214 +13,244 @@
       }
     }
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 
-  <link rel="stylesheet" href="main.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  
-  <!-- Core Scripts -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="main.css?v=7">
+
   <script src="../assets/js/seo.js" defer></script>
   <script src="errorHandler.js" defer></script>
-  <script src="../assets/js/components.js" defer></script>
+  <script src="../assets/js/components.js?v=3" defer></script>
 </head>
 <body>
-  <!-- Top Glassmorphism Navbar (Dynamic) -->
   <div id="nav-placeholder"></div>
 
-  <!-- Immersive Split-Screen Hero -->
+  <!-- Asymmetric Editorial Hero -->
   <header class="hero" id="home">
-    <div class="hero-content animate-on-scroll">
-      <h1>Explore The<br><span class="gradient-text">CosMos</span></h1>
-      <p class="hero-subtitle">Journey through the Universe.</p>
-      <p class="hero-desc">Interactive 3D visualization, real-time planetary data, and an AI-powered space assistant right from your browser.</p>
+    <div class="hero-content">
+      <span class="eyebrow">Edition 2026 // Solar System &amp; Deep Space</span>
+      <h1>CosMos</h1>
+      <p class="hero-subtitle">Astronomical Almanac &amp; Interactive Orrery</p>
+      <p class="hero-desc">Interactive 3D planetary models, orbital telemetry from the International Space Station, historical mission logs, and comparative cosmic scale.</p>
       <div class="hero-actions">
-        <a href="#cosmic-intro" class="btn-primary">Begin Exploration</a>
+        <a href="#planet-slider" class="btn-editorial">Browse Planetary Catalog</a>
+        <a href="../system/solar.html" class="btn-ghost">Open 3D Orrery</a>
       </div>
     </div>
-    <div class="hero-3d-visual animate-on-scroll">
-      <iframe id="heroSolarSystem" src="../system/solar.html?embed=true" style="width: 100%; height: 100%; border: none; border-radius: 20px; box-shadow: 0 0 50px rgba(125, 211, 252, 0.15); pointer-events: auto;"></iframe>
+    <div class="hero-3d-visual" style="background:#000;">
+      <iframe id="heroSolarSystem" src="../system/solar.html?embed=true" title="Interactive 3D Solar System"></iframe>
       <a href="../system/solar.html" target="_blank" class="btn-hero-expand">
-        <i class="fa-solid fa-expand"></i> Launch Full Explorer
+        <i class="fa-solid fa-expand"></i> Full Viewport
       </a>
+      <div class="hero-viewport-label">Interactive WebGL // Drag to Orbit</div>
     </div>
   </header>
-  <section id="cosmic-intro" class="panel intro animate-on-scroll">
-  <div class="intro-content">
+
+  <!-- Epoch Chronicle -->
+  <section id="cosmic-intro" class="panel">
     <div class="section-header">
-      <h2>The Beginning of Everything</h2>
+      <div>
+        <span class="eyebrow">Section 01 // Chronology</span>
+        <h2>Formation of the Observable Cosmos</h2>
+      </div>
+      <p>Five primary epochs from the initial expansion to the accretion of the Solar System.</p>
     </div>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-icon"><i class="fa-solid fa-moon"></i></div>
-        <div class="timeline-content">
-          <h3>The Great Void</h3>
-          <p>Long before the first star shone, there was nothing — no time, no light, no space. Eventually, the stage was set for creation.</p>
+
+    <div class="chronicle-list">
+      <article class="chronicle-item">
+        <div class="chronicle-meta">Epoch 01 // Pre-Expansion</div>
+        <div class="chronicle-body">
+          <div class="chronicle-text">
+            <h3>Primordial State</h3>
+            <p>Prior to expansion, all energy and spacetime geometry existed in an ultra-dense, high-temperature state before rapid inflation established the large-scale homogeneity of the cosmos.</p>
+          </div>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-icon"><i class="fa-solid fa-burst"></i></div>
-        <div class="timeline-content">
-          <h3>The Big Bang</h3>
-          <p>Around <strong>13.8 billion years ago</strong>, a moment of unimaginable energy burst into existence, marking the birth of space, time, and physical laws.</p>
+      </article>
+
+      <article class="chronicle-item">
+        <div class="chronicle-meta">Epoch 02 // 13.8 Billion Years Ago</div>
+        <div class="chronicle-body">
+          <div class="chronicle-text">
+            <h3>The Big Bang &amp; Expansion</h3>
+            <p>Space expanded rapidly from an initial singularity. Within minutes, primordial nucleosynthesis forged the first hydrogen and helium nuclei that would later fuel stellar interiors.</p>
+          </div>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-icon"><i class="fa-solid fa-atom"></i></div>
-        <div class="timeline-content">
-          <h3>Matter Forms</h3>
-          <p>Within fractions of a second, matter and energy danced together in the extreme heat, forming the cosmic seeds of galaxies and worlds yet to come.</p>
+      </article>
+
+      <article class="chronicle-item">
+        <div class="chronicle-meta">Epoch 03 // +380,000 Years</div>
+        <div class="chronicle-body">
+          <div class="chronicle-text">
+            <h3>Recombination &amp; First Light</h3>
+            <p>As the universe cooled below 3,000 K, electrons bound to nuclei, forming neutral atoms and releasing the cosmic microwave background radiation still measurable today.</p>
+          </div>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-icon"><i class="fa-solid fa-star"></i></div>
-        <div class="timeline-content">
-          <h3>First Stars</h3>
-          <p>Over billions of years, cosmic clouds of hydrogen collapsed under gravity’s pull, igniting the first stars. They lived, burned, and exploded—scattering heavier elements.</p>
+      </article>
+
+      <article class="chronicle-item">
+        <div class="chronicle-meta">Epoch 04 // +200 Million Years</div>
+        <div class="chronicle-body">
+          <div class="chronicle-text">
+            <h3>Population III Stars &amp; Heavy Elements</h3>
+            <p>Gravitational collapse of hydrogen clouds ignited the first massive stars. Their supernovae synthesized carbon, oxygen, iron, and heavier elements into the interstellar medium.</p>
+          </div>
         </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-icon"><i class="fa-solid fa-earth-americas"></i></div>
-        <div class="timeline-content">
-          <h3>Our Solar System</h3>
-          <p>Eventually, from this scattered stardust came our Sun, our planets, and humans — conscious beings, able to look back and wonder how it all began.</p>
+      </article>
+
+      <article class="chronicle-item">
+        <div class="chronicle-meta">Epoch 05 // 4.6 Billion Years Ago</div>
+        <div class="chronicle-body">
+          <div class="chronicle-text">
+            <h3>Solar Nebula Accretion</h3>
+            <p>A rotating molecular cloud collapsed to ignite the Sun, while dust grains in the surrounding protoplanetary disk coalesced into the eight planets of our Solar System.</p>
+          </div>
         </div>
-      </div>
+      </article>
     </div>
-  </div>
-</section>
+  </section>
 
-
-  <!-- Fullscreen iframe container removed; Solar System is now natively embedded -->
-
-  <section id="planet-slider" class="panel horizontal animate-on-scroll">
+  <!-- Planetary Catalog -->
+  <section id="planet-slider" class="panel">
     <div class="section-header">
-      <h2>Planetary Exploration</h2>
-      <p>Discover the worlds of our solar system</p>
+      <div>
+        <span class="eyebrow">Section 02 // Planetary Plates</span>
+        <h2>The Eight Worlds</h2>
+      </div>
+      <p>Select any planet specimen to launch its dedicated 3D orbital inspection view.</p>
     </div>
     <div class="slider" id="slider">
       <div class="slide" data-planet="mercury">
+        <span class="slide-index">I // 0.39 AU</span>
         <canvas class="mini-canvas" data-planet="mercury"></canvas>
         <div class="slide-label">Mercury</div>
       </div>
       <div class="slide" data-planet="venus">
+        <span class="slide-index">II // 0.72 AU</span>
         <canvas class="mini-canvas" data-planet="venus"></canvas>
         <div class="slide-label">Venus</div>
       </div>
       <div class="slide" data-planet="earth">
+        <span class="slide-index">III // 1.00 AU</span>
         <canvas class="mini-canvas" data-planet="earth"></canvas>
         <div class="slide-label">Earth</div>
       </div>
       <div class="slide" data-planet="mars">
+        <span class="slide-index">IV // 1.52 AU</span>
         <canvas class="mini-canvas" data-planet="mars"></canvas>
         <div class="slide-label">Mars</div>
       </div>
       <div class="slide" data-planet="jupiter">
+        <span class="slide-index">V // 5.20 AU</span>
         <canvas class="mini-canvas" data-planet="jupiter"></canvas>
         <div class="slide-label">Jupiter</div>
       </div>
       <div class="slide" data-planet="saturn">
+        <span class="slide-index">VI // 9.58 AU</span>
         <canvas class="mini-canvas" data-planet="saturn"></canvas>
         <div class="slide-label">Saturn</div>
       </div>
       <div class="slide" data-planet="uranus">
+        <span class="slide-index">VII // 19.2 AU</span>
         <canvas class="mini-canvas" data-planet="uranus"></canvas>
         <div class="slide-label">Uranus</div>
-    </div>
-    </div>
-  </section>
-
-  <!-- Deep Dive Hubs Gateways -->
-  <section id="explore-hubs" class="panel hubs-section animate-on-scroll">
-    <div class="section-header">
-      <h2>Beyond The Planets</h2>
-      <p>Dive much deeper into the mysteries of the cosmos.</p>
-    </div>
-    <div class="hubs-grid">
-      <a href="deepspace.html" class="hub-card">
-        <div class="hub-icon"><i class="fa-solid fa-meteor"></i></div>
-        <h3>Deep Space Phenomena</h3>
-        <p>Black holes, supernovas, and the extreme physics of the deep universe.</p>
-        <span class="hub-link">Explore <i class="fa-solid fa-arrow-right"></i></span>
-      </a>
-      
-      <a href="missions.html" class="hub-card">
-        <div class="hub-icon"><i class="fa-solid fa-rocket"></i></div>
-        <h3>Humanity's Journey</h3>
-        <p>From Apollo 11 to the Webb Telescope. A timeline of our greatest missions.</p>
-        <span class="hub-link">Explore <i class="fa-solid fa-arrow-right"></i></span>
-      </a>
-
-      <a href="hindu.html" class="hub-card">
-        <div class="hub-icon"><i class="fa-solid fa-dharmachakra"></i></div>
-        <h3>Vedic Astronomy</h3>
-        <p>Discover ancient Indian cosmic insights and the map of the Nakshatras.</p>
-        <span class="hub-link">Explore <i class="fa-solid fa-arrow-right"></i></span>
-      </a>
-
-      <a href="scale.html" class="hub-card">
-        <div class="hub-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
-        <h3>Scale of the Universe</h3>
-        <p>Interactive size comparisons. How small are we in the grand scheme?</p>
-        <span class="hub-link">Explore <i class="fa-solid fa-arrow-right"></i></span>
-      </a>
+      </div>
+      <div class="slide" data-planet="neptune">
+        <span class="slide-index">VIII // 30.1 AU</span>
+        <canvas class="mini-canvas" data-planet="neptune"></canvas>
+        <div class="slide-label">Neptune</div>
+      </div>
     </div>
   </section>
 
-  <!-- The Frontier Hubs Gateways -->
-  <section id="frontier-hubs" class="panel hubs-section animate-on-scroll">
+  <!-- Bento Directory -->
+  <section id="explore-hubs" class="panel">
     <div class="section-header">
-      <h2>The Final Frontier</h2>
-      <p>Engage with live telemetry, alien worlds, and the future of human exploration.</p>
+      <div>
+        <span class="eyebrow">Section 03 // Almanac Directory</span>
+        <h2>Observatory &amp; Reference Modules</h2>
+      </div>
+      <p>Direct access to live spacecraft telemetry, astrophysics plates, mission archives, and cosmological records.</p>
     </div>
-    <div class="hubs-grid">
-      <a href="dashboard.html" class="hub-card">
-        <div class="hub-icon"><i class="fa-solid fa-satellite"></i></div>
-        <h3>Live Space Dashboard</h3>
-        <p>Real-time cosmic data, APOD feeds, and live telemetry from our solar system.</p>
-        <span class="hub-link">Engage <i class="fa-solid fa-arrow-right"></i></span>
-      </a>
-      
-      <a href="exoplanets.html" class="hub-card">
-        <div class="hub-icon"><i class="fa-solid fa-globe"></i></div>
-        <h3>Alien Exoplanets</h3>
-        <p>Tour the strangest, most extreme worlds discovered far beyond our sun.</p>
-        <span class="hub-link">Engage <i class="fa-solid fa-arrow-right"></i></span>
+
+    <div class="bento-grid">
+      <a href="dashboard.html" class="bento-card bento-span-7">
+        <div>
+          <span class="lead-plate-num">01 // Live Data</span>
+          <h3 style="font-family:var(--font-display);font-size:1.75rem;font-weight:500;margin-bottom:0.65rem;">Orbital Telemetry &amp; NASA APOD</h3>
+          <p style="color:var(--text-muted);line-height:1.65;margin-bottom:1.25rem;">Live International Space Station position, altitude, and velocity updated every 3 seconds alongside NASA's daily astronomical image feed and 2026 program status.</p>
+        </div>
+        <span class="plate-link">Open Telemetry <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
-      <a href="future.html" class="hub-card">
-        <div class="hub-icon"><i class="fa-solid fa-city"></i></div>
-        <h3>Future of Humanity</h3>
-        <p>Mars colonies, Dyson Spheres, and what awaits us in the coming millennia.</p>
-        <span class="hub-link">Engage <i class="fa-solid fa-arrow-right"></i></span>
+      <a href="missions.html" class="bento-card bento-span-5">
+        <div>
+          <span class="lead-plate-num">02 // Mission Archive</span>
+          <h3 style="font-family:var(--font-display);font-size:1.6rem;font-weight:500;margin-bottom:0.65rem;">Spaceflight Chronology (1969–2026)</h3>
+          <p style="color:var(--text-muted);line-height:1.65;margin-bottom:1.25rem;">Apollo 11 and Voyager 1 (1 light-day) through Chang'e 6, Europa Clipper, Artemis II, and Rubin Observatory.</p>
+        </div>
+        <span class="plate-link">Read Archive <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
-      <a href="jarvis.html" class="hub-card">
-        <div class="hub-icon" style="background: rgba(244, 114, 182, 0.2);"><i class="fa-solid fa-microchip" style="color: #f472b6;"></i></div>
-        <h3>Ship Computer (AI)</h3>
-        <p>Your dedicated, fully-interactive cosmic AI. Ask the computer anything.</p>
-        <span class="hub-link">Engage <i class="fa-solid fa-arrow-right"></i></span>
+      <a href="deepspace.html" class="bento-card bento-span-4">
+        <div>
+          <span class="lead-plate-num">03 // Interactive 3D</span>
+          <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:500;margin-bottom:0.5rem;">Deep Space Phenomena</h3>
+          <p style="color:var(--text-muted);font-size:0.94rem;line-height:1.6;margin-bottom:1rem;">Relativistic black hole lensing, emission nebulae, and rotating neutron stars.</p>
+        </div>
+        <span class="plate-link">Inspect Models <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
-      <a href="quiz.html" class="hub-card">
-        <div class="hub-icon"><i class="fa-solid fa-gamepad"></i></div>
-        <h3>Cosmic Quiz Game</h3>
-        <p>Test your knowledge of the universe to warp deeper into uncharted space.</p>
-        <span class="hub-link">Engage <i class="fa-solid fa-arrow-right"></i></span>
+      <a href="exoplanets.html" class="bento-card bento-span-4">
+        <div>
+          <span class="lead-plate-num">04 // ~6,500 Confirmed</span>
+          <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:500;margin-bottom:0.5rem;">Extrasolar Worlds</h3>
+          <p style="color:var(--text-muted);font-size:0.94rem;line-height:1.6;margin-bottom:1rem;">JWST atmospheric detections on 55 Cancri e, Gliese 436 b, and TrES-2b.</p>
+        </div>
+        <span class="plate-link">Browse Catalog <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="scale.html" class="bento-card bento-span-4">
+        <div>
+          <span class="lead-plate-num">05 // Orders of Magnitude</span>
+          <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:500;margin-bottom:0.5rem;">Cosmic Scale Ledger</h3>
+          <p style="color:var(--text-muted);font-size:0.94rem;line-height:1.6;margin-bottom:1rem;">From Earth (12,756 km) out to the observable horizon (93B ly).</p>
+        </div>
+        <span class="plate-link">View Scale <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="hindu.html" class="bento-card bento-span-5">
+        <div>
+          <span class="lead-plate-num">06 // Tradition</span>
+          <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:500;margin-bottom:0.5rem;">Vedic Cosmology</h3>
+          <p style="color:var(--text-muted);font-size:0.94rem;line-height:1.6;margin-bottom:1rem;">Puranic cosmic timescales, the four Yugas, and ancient Siddhantic astronomy.</p>
+        </div>
+        <span class="plate-link">Explore Texts <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="future.html" class="bento-card bento-span-4">
+        <div>
+          <span class="lead-plate-num">07 // Engineering</span>
+          <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:500;margin-bottom:0.5rem;">Future Concepts</h3>
+          <p style="color:var(--text-muted);font-size:0.94rem;line-height:1.6;margin-bottom:1rem;">2026 program shifts plus 3D Martian domes, generation ships, and Dyson swarms.</p>
+        </div>
+        <span class="plate-link">View Concepts <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="quiz.html" class="bento-card bento-span-3">
+        <div>
+          <span class="lead-plate-num">08 // Diagnostic</span>
+          <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:500;margin-bottom:0.5rem;">Knowledge Check</h3>
+          <p style="color:var(--text-muted);font-size:0.94rem;line-height:1.6;margin-bottom:1rem;">Eight questions on astrophysics and 2026 milestones.</p>
+        </div>
+        <span class="plate-link">Start Check <i class="fa-solid fa-arrow-right"></i></span>
       </a>
     </div>
   </section>
 
   <div id="footer-placeholder"></div>
 
-  <aside id="info-panel" class="info-panel">
-    <button id="close-info" class="close-btn">✕</button>
-    <div id="info-content" class="info-content"></div>
-  </aside>
-
-  <!-- nav.js removed -->
-<script type="module" src="script.js"></script>
+  <script type="module" src="script.js?v=3"></script>
 </body>
 </html>

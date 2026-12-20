@@ -3,168 +3,175 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cosmic Quiz | The CosMos</title>
-  
-  <link rel="stylesheet" href="main.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Knowledge Check | CosMos</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  
-  <!-- Core Scripts -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="main.css?v=7">
+
   <script src="../assets/js/seo.js" defer></script>
   <script src="errorHandler.js" defer></script>
-  <script src="../assets/js/components.js" defer></script>
-  
-  <style>
-    .quiz-hero {
-      background: radial-gradient(circle at center, rgba(168, 85, 247, 0.15) 0%, transparent 60%);
-      flex-direction: column;
-      text-align: center;
-      padding-top: 180px;
-      min-height: 40vh;
-    }
-    
-    .quiz-container {
-      max-width: 800px;
-      margin: -20px auto 100px auto;
-      padding: 0 2rem;
-      position: relative;
-      z-index: 10;
-    }
+  <script src="../assets/js/components.js?v=3" defer></script>
 
-    .quiz-panel {
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid rgba(168, 85, 247, 0.2);
-      border-radius: 20px;
-      padding: 3rem;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-      text-align: center;
-      min-height: 450px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+  <style>
+    .quiz-stat-val {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 500;
+      color: var(--text);
+      margin: 0.25rem 0 0.75rem 0;
     }
 
     .quiz-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 2rem;
       padding-bottom: 1rem;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-      font-family: var(--font-heading);
-      color: #d8b4fe;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
     }
 
     #question-text {
-      font-size: 1.8rem;
-      font-family: var(--font-heading);
-      color: #fff;
-      margin-bottom: 2rem;
-      line-height: 1.4;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 1.75rem;
     }
 
     .options-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1rem;
+      gap: 0.85rem;
     }
 
     .option-btn {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(168, 85, 247, 0.3);
-      border-radius: 12px;
-      padding: 1.5rem;
-      color: #fff;
-      font-family: 'Inter', sans-serif;
-      font-size: 1.1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.25rem;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      text-align: left;
       cursor: pointer;
-      transition: all 0.3s;
     }
-
     .option-btn:hover:not(:disabled) {
-      background: rgba(168, 85, 247, 0.2);
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(168, 85, 247, 0.2);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+    .option-btn.correct {
+      border-color: var(--signal-ok);
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--text);
+    }
+    .option-btn.wrong {
+      border-color: var(--signal-warn);
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--text-muted);
     }
 
-    .option-btn.correct { background: rgba(16, 185, 129, 0.2); border-color: #10b981; }
-    .option-btn.wrong { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; opacity: 0.5; }
+    .quiz-actions {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: flex-end;
+    }
 
     #next-btn {
-      margin-top: 2rem;
-      padding: 1rem 3rem;
-      background: linear-gradient(135deg, #a855f7, #7e22ce);
-      border: none;
-      border-radius: 30px;
-      color: #fff;
-      font-family: var(--font-heading);
-      font-size: 1.1rem;
-      cursor: pointer;
       opacity: 0;
       visibility: hidden;
-      transition: all 0.3s;
-      align-self: center;
     }
-    #next-btn.visible { opacity: 1; visibility: visible; }
-    #next-btn:hover { box-shadow: 0 0 20px rgba(168, 85, 247, 0.5); transform: scale(1.05); }
-
-    .result-screen { display: none; flex-direction: column; align-items: center; gap: 1rem; }
-    .result-screen h2 { font-size: 3rem; color: #d8b4fe; font-family: var(--font-heading); margin-bottom: 1rem; }
-    .result-screen p { font-size: 1.2rem; color: rgba(255,255,255,0.7); }
-    
-    #restart-btn {
-      margin-top: 2rem; padding: 1rem 3rem; background: transparent; border: 2px solid #a855f7; border-radius: 30px; color: #fff; font-size: 1.1rem; cursor: pointer; transition: all 0.3s;
+    #next-btn.visible {
+      opacity: 1;
+      visibility: visible;
     }
-    #restart-btn:hover { background: rgba(168, 85, 247, 0.2); }
 
-    @media (max-width: 600px) {
-      .options-grid { grid-template-columns: 1fr; }
+    .result-screen {
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+    .result-screen h2 {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .result-screen p {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+    #final-rank-text {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-
-  <!-- Top Navigation (Dynamic) -->
   <div id="nav-placeholder"></div>
 
-  <header class="hero quiz-hero animate-on-scroll">
-    <div class="hero-content">
-      <h1>Cosmic <br><span class="gradient-text" style="background: linear-gradient(135deg, #d8b4fe, #a855f7); -webkit-background-clip: text; background-clip: text;">Quiz</span></h1>
-      <p class="hero-desc">Test your knowledge of the universe. Answer correctly to warp deeper into uncharted space.</p>
-    </div>
+  <header class="page-hero">
+    <span class="eyebrow">Assessment // Eight Questions (2026)</span>
+    <h1>Astronomy Knowledge Check</h1>
+    <p class="hero-desc">Evaluate your grasp of relativistic boundaries, solar system moon counts, exoplanets, 2026 missions, and cosmological timescales.</p>
   </header>
 
-  <section class="quiz-container">
-    <div class="quiz-panel animate-on-scroll" id="quiz-panel">
-      
-      <!-- Live Quiz UI -->
-      <div id="quiz-ui">
-        <div class="quiz-header">
-          <span id="q-progress">Question 1 of 5</span>
-          <span id="q-score">Score: 0</span>
+  <section class="panel">
+    <div class="bento-grid">
+      <aside class="bento-card bento-span-4">
+        <div>
+          <span class="eyebrow" style="margin-bottom:0.35rem;">Diagnostic Parameters</span>
+          <div class="quiz-stat-val">8 Questions</div>
+          <div class="spec-table">
+            <div class="spec-row"><span>Topics</span><strong>Astrophysics &amp; 2026</strong></div>
+            <div class="spec-row"><span>Pass Threshold</span><strong class="accent">6 / 8</strong></div>
+            <div class="spec-row"><span>Format</span><strong>Single Choice</strong></div>
+          </div>
         </div>
-        <h2 id="question-text">Loading question...</h2>
-        <div class="options-grid" id="options-container">
-          <!-- Buttons generated via JS -->
+        <p style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-dim);margin-top:1.5rem;">Covers relativistic boundaries, IAU moon tallies, JWST records, and interstellar probes.</p>
+      </aside>
+
+      <div class="bento-card bento-span-8" id="quiz-panel">
+        <div id="quiz-ui">
+          <div class="quiz-header">
+            <span id="q-progress">Question 1 of 8</span>
+            <span id="q-score">Score: 0</span>
+          </div>
+          <h2 id="question-text">Loading question...</h2>
+          <div class="options-grid" id="options-container"></div>
+          <div class="quiz-actions">
+            <button id="next-btn" class="btn-editorial" onclick="nextQuestion()">Next Question</button>
+          </div>
         </div>
-        <button id="next-btn" onclick="nextQuestion()">Next Warp <i class="fa-solid fa-angles-right"></i></button>
-      </div>
 
-      <!-- Result Screen -->
-      <div id="result-ui" class="result-screen">
-        <h2>Journey Complete</h2>
-        <p id="final-score-text">You scored X out of Y.</p>
-        <p id="final-rank-text">Rank: Novice Explorer</p>
-        <button id="restart-btn" onclick="startQuiz()">Play Again</button>
+        <div id="result-ui" class="result-screen">
+          <span class="eyebrow">Assessment Complete</span>
+          <h2>Final Score</h2>
+          <p id="final-score-text">You scored 0 out of 8.</p>
+          <p id="final-rank-text">Classification: Cadet</p>
+          <button id="restart-btn" class="btn-ghost" onclick="startQuiz()">Restart Check</button>
+        </div>
       </div>
-
     </div>
   </section>
 
-  <!-- Mega Footer (Dynamic) -->
   <div id="footer-placeholder"></div>
 
   <script>
@@ -190,9 +197,24 @@
         correct: 0
       },
       {
-        question: "According to Vedic Astronomy, what Yuga (Age) are we currently living in?",
+        question: "According to Hindu cosmology, which Yuga (Age) is the current era?",
         options: ["Satya Yuga", "Treta Yuga", "Dvapara Yuga", "Kali Yuga"],
         correct: 3
+      },
+      {
+        question: "As of 2026 IAU tallies, which planet leads the Solar System with 293 confirmed moons?",
+        options: ["Jupiter", "Saturn", "Uranus", "Neptune"],
+        correct: 1
+      },
+      {
+        question: "Which spacecraft became the first human-made object to reach one light-day from Earth in November 2026?",
+        options: ["Voyager 1", "Voyager 2", "New Horizons", "Pioneer 10"],
+        correct: 0
+      },
+      {
+        question: "Which galaxy confirmed by JWST holds the record at redshift z = 14.44 (~280 million years after the Big Bang)?",
+        options: ["GN-z11", "JADES-GS-z14-0", "MoM-z14", "MACS0647-JD"],
+        correct: 2
       }
     ];
 
@@ -218,7 +240,7 @@
     function loadQuestion() {
       btnNext.classList.remove("visible");
       elOptions.innerHTML = "";
-      
+
       const q = questions[currentQIndex];
       elQuestion.textContent = q.question;
       elProgress.textContent = `Question ${currentQIndex + 1} of ${questions.length}`;
@@ -233,21 +255,20 @@
       });
     }
 
-    function selectAnswer(selectedIndex, selectedBtn) {
+    function selectAnswer(selectedIndex, clickedBtn) {
       const q = questions[currentQIndex];
-      const allBtns = elOptions.querySelectorAll(".option-btn");
-      
-      // Disable all buttons to prevent multiple clicks
-      allBtns.forEach(b => b.disabled = true);
+      const buttons = elOptions.querySelectorAll(".option-btn");
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correct) btn.classList.add("correct");
+      });
 
       if (selectedIndex === q.correct) {
-        selectedBtn.classList.add("correct");
         score++;
         elScore.textContent = `Score: ${score}`;
       } else {
-        selectedBtn.classList.add("wrong");
-        // highlight correct one
-        allBtns[q.correct].classList.add("correct");
+        clickedBtn.classList.add("wrong");
       }
 
       btnNext.classList.add("visible");
@@ -265,32 +286,17 @@
     function showResults() {
       uiQuiz.style.display = "none";
       uiResult.style.display = "flex";
-      
       document.getElementById("final-score-text").textContent = `You scored ${score} out of ${questions.length}.`;
-      
-      let rank = "Astrophysicist";
-      if (score < 5) rank = "Starship Captain";
-      if (score < 3) rank = "Cadet";
-      if (score === 0) rank = "Flat Earther";
-      
-      document.getElementById("final-rank-text").textContent = `Rank: ${rank}`;
+
+      let rank = "Observer Cadet";
+      if (score === questions.length) rank = "Principal Astrophysicist (8/8)";
+      else if (score >= 6) rank = "Mission Specialist";
+      else if (score >= 4) rank = "Flight Navigator";
+
+      document.getElementById("final-rank-text").textContent = `Classification: ${rank}`;
     }
 
-    // Init
     startQuiz();
-
-    // Intersection Observer
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
-    setTimeout(() => { document.querySelectorAll('.animate-on-scroll').forEach(el => el.classList.add('visible')); }, 100);
   </script>
-  <!-- nav.js removed as logic is in components.js -->
 </body>
 </html>

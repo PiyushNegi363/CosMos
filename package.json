@@ -1,17 +1,9 @@
 {
   "name": "cosmos-dev",
   "version": "1.0.0",
-  "description": "Unified startup scripts for frontend and backend",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
+  "description": "Startup scripts for the CosMos static web app",
   "scripts": {
-    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
-    "dev:api": "cd apps/api && npm run dev",
+    "dev": "npm run dev:web",
     "dev:web": "cd apps/web && npx serve ."
-  },
-  "devDependencies": {
-    "concurrently": "^8.2.2"
   }
 }

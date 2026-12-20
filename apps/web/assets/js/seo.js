@@ -5,20 +5,20 @@
 
 const PAGE_METADATA = {
     'main.html': {
-        title: 'CosMos | Explore the Universe',
-        description: 'Journey through the Universe with interactive 3D visualizations, real-time planetary data, and an AI-powered space assistant.'
+        title: 'CosMos | Astronomical Almanac',
+        description: 'Interactive 3D solar system models, orbital telemetry, and planetary reference data.'
     },
     'dashboard.html': {
-        title: 'Live Space Dashboard | CosMos',
-        description: 'Real-time cosmic data feeds, ISS tracking, and NASA Picture of the Day.'
+        title: 'Live Telemetry | CosMos',
+        description: 'Real-time International Space Station telemetry and NASA Astronomy Picture of the Day.'
     },
     'exoplanets.html': {
-        title: 'Alien Worlds Catalog | CosMos',
-        description: 'Tour the strangest and most extreme worlds discovered far beyond our solar system.'
+        title: 'Confirmed Exoplanets | CosMos',
+        description: 'Catalog of ~6,500 confirmed extrasolar worlds and JWST atmospheric findings.'
     },
     'hindu.html': {
-        title: 'Vedic Astronomy | Ancient Cosmic Wisdom',
-        description: 'Discover ancient Indian cosmic insights, the map of the Nakshatras, and the cycles of time.'
+        title: 'Vedic Cosmology | CosMos',
+        description: 'Ancient Indian cosmic timescales, the four Yugas, and the structure of Brahmanda.'
     },
     'scale.html': {
         title: 'Scale of the Universe | Interactive Comparison',
@@ -29,16 +29,12 @@ const PAGE_METADATA = {
         description: 'Mars colonies, Dyson Spheres, and the coming millennia of human space exploration.'
     },
     'missions.html': {
-        title: 'Space Missions Timeline | Humanity\'s Journey',
-        description: 'From Apollo 11 to the James Webb Telescope. A history of our greatest cosmic achievements.'
-    },
-    'jarvis.html': {
-        title: 'AI Control Room | Ship Computer',
-        description: 'Engage with our dedicated cosmic AI assistant for deep space telemetry and queries.'
+        title: 'Space Missions Timeline | CosMos',
+        description: 'Spaceflight chronology from Apollo 11 and Voyager 1 to Chang\'e 6, Artemis II, and Rubin Observatory.'
     },
     'quiz.html': {
-        title: 'Cosmic Quiz | Test Your Knowledge',
-        description: 'Challenge yourself with our interactive space quiz and unlock new cosmic secrets.'
+        title: 'Knowledge Check | CosMos',
+        description: 'Eight-question astronomy check covering planetary science, 2026 missions, and deep space.'
     },
     'deepspace.html': {
         title: 'Deep Space Phenomena | CosMos',
@@ -47,10 +43,11 @@ const PAGE_METADATA = {
 };
 
 function initSEO() {
-    const currentPage = window.location.pathname.split('/').pop() || 'main.html';
+    const rawPage = window.location.pathname.split('/').pop() || 'main.html';
+    const currentPage = rawPage.endsWith('.html') ? rawPage : `${rawPage}.html`;
     const metadata = PAGE_METADATA[currentPage] || {
-        title: 'CosMos | Journey through the Universe',
-        description: 'An interactive exploration of space, time, and beyond.'
+        title: 'CosMos | Astronomical Almanac',
+        description: 'Interactive 3D solar system models, orbital telemetry, and planetary reference data.'
     };
 
     // Update Title
@@ -74,7 +71,7 @@ function injectOGTags(metadata) {
         'og:title': metadata.title,
         'og:description': metadata.description,
         'og:type': 'website',
-        'og:image': 'https://cosmos-project.com/assets/images/og-preview.jpg', // Placeholder
+        'og:image': '/homepage/image/right.jpg',
         'twitter:card': 'summary_large_image',
         'twitter:title': metadata.title,
         'twitter:description': metadata.description

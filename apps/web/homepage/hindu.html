@@ -1,96 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hindu Astro - Cosmic Wisdom</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Playfair+Display&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vedic Cosmology | CosMos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="main.css"> <!-- Added main.css for global styles -->
-  <link rel="stylesheet" href="hindu.css">
-  
-  <!-- Core Scripts -->
+  <link rel="stylesheet" href="main.css?v=7">
+  <link rel="stylesheet" href="hindu.css?v=2">
+
   <script src="../assets/js/seo.js" defer></script>
   <script src="errorHandler.js" defer></script>
-  <script src="../assets/js/components.js" defer></script>
-  
-  <style>
-    .image-link {
-      display: inline-block;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.3s ease;
-      border-radius: 12px;
-    }
-    
-    .image-link:hover {
-      transform: scale(1.02);
-    }
-    
-    .image-link:hover img {
-      opacity: 0.9;
-    }
-    
-    .image-link::after {
-      content: '🔍';
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(0, 0, 0, 0.6);
-      color: white;
-      padding: 8px;
-      border-radius: 50%;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-    
-    .image-link:hover::after {
-      opacity: 1;
-    }
-  </style>
+  <script src="../assets/js/components.js?v=3" defer></script>
 </head>
 <body>
+  <div id="nav-placeholder"></div>
 
-<!-- Top Navigation (Dynamic) -->
-<div id="nav-placeholder"></div>
-<div class="stars-container">
-  <div class="stars" id="starfield"></div>
-</div>
-<div class="nebula"></div>
+  <header class="page-hero">
+    <span class="eyebrow">Cosmology // Puranic &amp; Siddhantic Tradition</span>
+    <h1>Vedic Cosmology</h1>
+    <p class="hero-desc">Cyclical cosmic timescales, planetary astronomy from the Surya Siddhanta, and the fourteen-tier cosmological model of Brahmanda.</p>
+  </header>
 
-<header>
-  <h1>🔱 Hindu Astro</h1>
-  <p>"Where Ancient Wisdom Meets the Cosmos"</p>
-</header>
+  <section class="panel vedic-split">
+    <div class="vedic-content">
+      <span class="eyebrow">01 // Cyclical Creation</span>
+      <h2>The Eternal Cosmos</h2>
+      <p>Across the <strong>Rigveda</strong> and the <strong>Puranas</strong>, cosmic existence is cyclical—manifesting, enduring, and dissolving through alternating phases of <em>Srishti</em> (creation) and <em>Pralaya</em> (dissolution). Time advances across four recurring Yugas: Satya, Treta, Dvapara, and Kali.</p>
 
-<section class="intro fade-in">
-  <img src="https://www.indiadivine.org/wp-content/uploads/2016/04/vishnu-01.jpg" alt="Lord Vishnu" class="hero-img" loading="lazy">
-  <div class="content">
-    <h2>The Eternal Cosmos</h2>
-    <div class="divider"></div>
-    <p>According to the <strong>Rigveda</strong> and the <strong>Puranas</strong>, the universe is cyclical — born, sustained, and dissolved through the infinite dance of creation and destruction, known as <em>Srishti</em> and <em>Pralaya</em>. Time is divided into four Yugas — Satya, Treta, Dvapara, and Kali — each marking a decline in righteousness and cosmic harmony.</p>
-
-    <div class="scripture-ref">
-      <span class="title">Bhagavad Gita 8.17</span>
-      <p class="verse">"One who knows the day of Brahma lasting a thousand Yugas and the night lasting a thousand Yugas understands the reality of time."</p>
+      <div class="scripture-ref">
+        <span class="title">Bhagavad Gita 8.17</span>
+        <p class="verse">"One who knows the day of Brahma lasting a thousand Yugas and the night lasting a thousand Yugas understands the reality of time."</p>
+      </div>
     </div>
-  </div>
-</section>
+    <div class="vedic-media">
+      <img src="https://www.indiadivine.org/wp-content/uploads/2016/04/vishnu-01.jpg" alt="Puranic Cosmology Illustration" loading="lazy" onerror="this.closest('.vedic-media').style.display='none'">
+    </div>
+  </section>
 
-<section class="yugas fade-in full-width">
-  <div class="content">
-    <h2>The Four Yugas - Cycles of Cosmic Time</h2>
-    <div class="divider"></div>
-    <p>The Hindu scriptures describe time as moving through repeating cycles of four Yugas, each with distinct characteristics and durations.</p>
+  <section class="panel">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">02 // Yuga Ratios (4 : 3 : 2 : 1)</span>
+        <h2>The Four Yugas</h2>
+      </div>
+      <p>Together the four ages total 4,320,000 solar years, forming one Maha Yuga.</p>
+    </div>
 
-    <!-- Visual Yuga Cycle -->
     <div class="viz-container">
       <div class="yuga-wheel-container">
         <div class="yuga-wheel" id="yugaWheel">
           <div class="yuga-wheel-inner">
-            <div style="text-align: center;">
-              <div style="font-size: 0.8rem; color: #ffebc6;">Current Age</div>
-              <div style="font-size: 1.2rem; color: gold; font-family: 'Cinzel';">Kali Yuga</div>
+            <div class="wheel-center">
+              <span class="wheel-kicker">Current Epoch</span>
+              <span class="wheel-title">Kali Yuga</span>
             </div>
           </div>
         </div>
@@ -98,39 +64,35 @@
     </div>
 
     <div class="yuga-timeline">
-      <div class="yuga-item satya">
-        <div class="yuga-icon">✨</div>
+      <div class="yuga-item">
+        <div class="yuga-code">40% // 1,728,000 YRS</div>
         <div class="yuga-info">
-          <h4>Satya Yuga (Golden Age)</h4>
-          <div class="years">Duration: 1,728,000 years (40%)</div>
-          <p>The age of truth and perfection. Humans lived for 100,000 years with complete righteousness (Dharma). No disease, no envy, complete knowledge of the Vedas.</p>
+          <h4>Satya Yuga (Krita)</h4>
+          <p>The first age in the cycle, accounting for four-tenths of a Maha Yuga and characterized by complete alignment with Dharma.</p>
         </div>
       </div>
 
-      <div class="yuga-item treta">
-        <div class="yuga-icon">🌟</div>
+      <div class="yuga-item">
+        <div class="yuga-code">30% // 1,296,000 YRS</div>
         <div class="yuga-info">
-          <h4>Treta Yuga (Silver Age)</h4>
-          <div class="years">Duration: 1,296,000 years (30%)</div>
-          <p>Dharma declined by 25%. The age of Lord Rama. Humans lived for 10,000 years. Sacrifices and rituals became necessary for spiritual progress.</p>
+          <h4>Treta Yuga</h4>
+          <p>Spanning three-tenths of a Maha Yuga, associated in classical tradition with formalized ritual practice and a one-quarter decline in Dharma.</p>
         </div>
       </div>
 
-      <div class="yuga-item dvapara">
-        <div class="yuga-icon">⭐</div>
+      <div class="yuga-item">
+        <div class="yuga-code">20% // 864,000 YRS</div>
         <div class="yuga-info">
-          <h4>Dvapara Yuga (Bronze Age)</h4>
-          <div class="years">Duration: 864,000 years (20%)</div>
-          <p>Dharma declined by 50%. The age of Lord Krishna and the Mahabharata. Humans lived for 1,000 years. Diseases appeared, knowledge became fragmented.</p>
+          <h4>Dvapara Yuga</h4>
+          <p>Two-tenths of a Maha Yuga, traditionally placed prior to the Mahabharata era as human longevity and social cohesion further diminish.</p>
         </div>
-    </div>
+      </div>
 
-      <div class="yuga-item kali">
-        <div class="yuga-icon">🌑</div>
+      <div class="yuga-item active-era">
+        <div class="yuga-code">10% // 432,000 YRS</div>
         <div class="yuga-info">
-          <h4>Kali Yuga (Iron Age) - Current Era</h4>
-          <div class="years">Duration: 432,000 years (10%)</div>
-          <p>Dharma declined by 75%. Age of conflict, materialism, and spiritual ignorance. Humans live barely 100 years. We are currently 5,000+ years into Kali Yuga.</p>
+          <h4>Kali Yuga (Current Era)</h4>
+          <p>The shortest phase (one-tenth of a Maha Yuga). Traditional reckoning places its epoch onset at 3102 BCE, roughly 5,100+ years ago.</p>
         </div>
       </div>
     </div>
@@ -139,197 +101,199 @@
       <span class="title">Vishnu Purana 1.3</span>
       <p class="verse">"The four Yugas together span 4,320,000 years and constitute one Maha Yuga (Great Age)."</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="time-structure fade-in full-width">
-  <div class="content">
-    <h2>The Grand Structure of Cosmic Time</h2>
-    <div class="divider"></div>
+  <section class="panel">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">03 // Macro-Timescales</span>
+        <h2>Grand Structure of Cosmic Time</h2>
+      </div>
+      <p>Hierarchical units scaling from transitional Sandhi intervals to a full Maha Kalpa.</p>
+    </div>
 
-    <!-- Cosmic Dashboard -->
-    <div class="cosmic-dashboard" id="cosmicDashboard">
-      <div class="dash-card">
+    <div class="bento-grid" id="cosmicDashboard" style="margin-bottom: 1.75rem;">
+      <div class="bento-card bento-span-5">
         <div class="dash-label">Progress of Kali Yuga</div>
         <div class="dash-value" id="kaliProgressVal">1.2%</div>
         <div class="progress-bar-container">
           <div class="progress-fill" id="kaliProgressFill" style="width: 1.2%;"></div>
         </div>
       </div>
-      <div class="dash-card">
+      <div class="bento-card bento-span-3">
         <div class="dash-label">Brahma's Current Day</div>
         <div class="dash-value">51%</div>
         <div class="progress-bar-container">
           <div class="progress-fill" style="width: 51%;"></div>
         </div>
       </div>
-      <div class="dash-card">
-        <div class="dash-label">Time Since Creation</div>
-        <div class="dash-value" id="cosmicAge">1.97B yrs</div>
+      <div class="bento-card bento-span-4">
+        <div class="dash-label">Elapsed in Current Kalpa</div>
+        <div class="dash-value" id="cosmicAge">1.973B yrs</div>
       </div>
     </div>
 
-    <div class="time-cycles">
-      <!-- ... existing cards ... -->
-      <div class="time-card">
-        <h3>🌅 Sandhi</h3>
-        <div class="duration">Twilight Periods</div>
-        <p>Transitional phases between Yugas. Each Yuga begins and ends with a Sandhi (dawn and dusk), accounting for 1/10th of the Yuga's duration.</p>
+    <div class="bento-grid time-cycles">
+      <div class="bento-card time-card bento-span-3">
+        <h3>Sandhi</h3>
+        <div class="duration">1/10th of each Yuga</div>
+        <p>Dawn and dusk transitional intervals flanking every Yuga boundary.</p>
       </div>
 
-      <div class="time-card">
-        <h3>🔄 Maha Yuga</h3>
+      <div class="bento-card time-card bento-span-5">
+        <h3>Maha Yuga</h3>
         <div class="duration">4,320,000 years</div>
-        <p>One complete cycle of all four Yugas (Satya + Treta + Dvapara + Kali). Also called Chatur Yuga or Divya Yuga.</p>
+        <p>One complete four-age cycle (Satya + Treta + Dvapara + Kali).</p>
       </div>
 
-      <div class="time-card">
-        <h3>👤 Manvantara</h3>
-        <div class="duration">71 Maha Yugas = 306,720,000 years</div>
-        <p>The reign of one Manu (progenitor of humanity). Each Kalpa contains 14 Manvantaras. We are currently in the 7th Manvantara of Vaivasvata Manu.</p>
+      <div class="bento-card time-card bento-span-4">
+        <h3>Manvantara</h3>
+        <div class="duration">71 Maha Yugas // 306,720,000 years</div>
+        <p>Reign of one Manu. Fourteen Manvantaras span a single Kalpa; current tradition places Earth in the 7th (Vaivasvata).</p>
       </div>
 
-      <div class="time-card">
-        <h3>🌏 Kalpa (Day of Brahma)</h3>
-        <div class="duration">1,000 Maha Yugas = 4.32 billion years</div>
-        <p>One day in the life of Brahma the Creator. Equal to 14 Manvantaras plus 15 Sandhi periods. At the end of a Kalpa, partial dissolution (Naimittika Pralaya) occurs.</p>
+      <div class="bento-card time-card bento-span-6">
+        <h3>Kalpa (Day of Brahma)</h3>
+        <div class="duration">1,000 Maha Yugas // 4.32 billion years</div>
+        <p>One day of Brahma, closely paralleling modern geological timescales (~4.54 billion years for Earth's age).</p>
       </div>
 
-      <div class="time-card">
-        <h3>🌙 Brahma's Night</h3>
+      <div class="bento-card time-card bento-span-3">
+        <h3>Brahma's Night</h3>
         <div class="duration">4.32 billion years</div>
-        <p>Equal in length to Brahma's day. During this night, the universe rests in a dissolved state before being recreated at the next dawn.</p>
+        <p>Equal in duration to a Kalpa, representing cosmic quiescence prior to the subsequent dawn.</p>
       </div>
 
-      <div class="time-card">
-        <h3>🌞 Brahma's Year</h3>
-        <div class="duration">360 days + nights = 3.1104 trillion years</div>
-        <p>One year in Brahma's life consists of 360 of his days and nights, each lasting billions of human years.</p>
+      <div class="bento-card time-card bento-span-3">
+        <h3>Brahma's Year</h3>
+        <div class="duration">360 days + nights // 3.1104T yrs</div>
+        <p>Three hundred sixty day-night Kalpa pairs.</p>
       </div>
 
-      <div class="time-card">
-        <h3>♾️ Maha Kalpa (Life of Brahma)</h3>
-        <div class="duration">100 Brahma years = 311.04 trillion years</div>
-        <p>The complete lifespan of Brahma, after which total dissolution (Maha Pralaya) occurs. Then a new Brahma is born and creation begins anew.</p>
+      <div class="bento-card time-card bento-span-7">
+        <h3>Maha Kalpa</h3>
+        <div class="duration">100 Brahma years // 311.04 trillion years</div>
+        <p>Complete lifespan of Brahma concluding in total dissolution (Maha Pralaya).</p>
       </div>
 
-      <div class="time-card">
-        <h3>🕉️ Param Kalpa</h3>
-        <div class="duration">Beyond calculation</div>
-        <p>The eternal cycle continues infinitely. After Maha Pralaya, the cosmos rests in the unmanifest state (Avyakta) until the next creation emerges from the Divine Will.</p>
+      <div class="bento-card time-card bento-span-5">
+        <h3>Param Kalpa</h3>
+        <div class="duration">Unbounded</div>
+        <p>The unmanifest interval (Avyakta) preceding the emergence of subsequent cosmic cycles.</p>
       </div>
     </div>
+  </section>
 
-    <div class="scripture-ref">
-      <span class="title">Brahma Vaivarta Purana</span>
-      <p class="verse">"After 5,000 years of Kali Yuga have passed, a Golden Age will come for 10,000 years, where devotion to Krishna will flourish."</p>
-    </div>
-  </div>
-</section>
-
-<section class="cosmic-law fade-in">
-  <div class="content">
-    <h2>Brahmanda - The Cosmic Egg</h2>
-    <div class="divider"></div>
-    <p>The ancient seers described the concept of <strong>Brahmanda</strong> — the Cosmic Egg — as the origin of all creation. Within this, countless universes exist, each governed by <strong>Karma</strong> and the eternal cycle of birth and rebirth.</p>
-
-    <!-- 14 Lokas Visualization -->
-    <div class="loka-stack" id="lokaStack">
-      <!-- Generated by JS -->
+  <section class="panel">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">04 // Spatial Architecture</span>
+        <h2>Brahmanda &amp; The 14 Lokas</h2>
+      </div>
+      <p>The <em>Bhagavata Purana</em> describes <strong>Brahmanda</strong> stratified across seven upper realms and seven lower subterranean planes around the terrestrial plane (Bhur Loka).</p>
     </div>
 
-    <h3>The Structure of the Universe</h3>
-    <p>According to the <em>Bhagavata Purana</em>, there are <strong>14 lokas (realms)</strong> arranged vertically. The higher realms represent states of higher consciousness, while the lower realms represent material density.</p>
-  </div>
-  <div class="hero-img-container">
-    <a href="image/cosmic.jpg" target="_blank" class="image-link hindu-universe">
-      <img src="image/cosmic.jpg" alt="Hindu Universe" class="hero-img right" loading="lazy">
-    </a>
-  </div>
-</section>
+    <div class="bento-grid">
+      <div class="bento-card bento-span-7" style="padding:1.25rem;">
+        <div class="loka-stack" id="lokaStack"></div>
+      </div>
 
-<section class="scripture-wisdom fade-in full-width">
-  <div class="content">
-    <h2>Sacred Scriptures on Cosmic Time</h2>
-    <div class="divider"></div>
+      <div class="bento-card bento-span-5 loka-diagram-card">
+        <a href="image/cosmic.jpg" target="_blank" class="image-link hindu-universe" title="Inspect full cosmic diagram">
+          <img src="image/cosmic.jpg" alt="Cosmological Diagram" loading="lazy">
+          <span class="aperture-tag-bl">Brahmanda Diagram // Click to Inspect</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
-    <div class="scripture-ref">
-      <span class="title">Rig Veda 10.129 (Nasadiya Sukta)</span>
-      <p class="verse">"Then even nothingness was not, nor existence. There was no air then, nor the heavens beyond it. Who covered it? Where was it? In whose keeping? Then there was neither death nor immortality..."</p>
+  <section class="panel">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">05 // Primary Sources</span>
+        <h2>Textual References</h2>
+      </div>
+      <p>Selected passages from the Rigveda, Surya Siddhanta, and Puranic literature.</p>
     </div>
 
-    <div class="scripture-ref">
-      <span class="title">Manusmriti 1.68-80</span>
-      <p class="verse">"One day of Brahma equals 1,000 Maha Yugas. His night is of equal length. At the dawn of each day, creation manifests from the unmanifest. At nightfall, all beings dissolve."</p>
+    <div class="scripture-grid">
+      <div class="scripture-ref">
+        <span class="title">Rig Veda 10.129 (Nasadiya Sukta)</span>
+        <p class="verse">"Then even nothingness was not, nor existence. There was no air then, nor the heavens beyond it. Who covered it? Where was it? In whose keeping?"</p>
+      </div>
+
+      <div class="scripture-ref">
+        <span class="title">Manusmriti 1.68-80</span>
+        <p class="verse">"One day of Brahma equals 1,000 Maha Yugas. His night is of equal length. At the dawn of each day, creation manifests from the unmanifest."</p>
+      </div>
+
+      <div class="scripture-ref">
+        <span class="title">Surya Siddhanta</span>
+        <p class="verse">"The diameter of Earth is 1,600 yojanas (~12,800 km). The Moon lies 51,566 yojanas from Earth. The Sun illuminates half of Earth and produces day and night."</p>
+      </div>
+
+      <div class="scripture-ref">
+        <span class="title">Bhagavata Purana 3.11.19</span>
+        <p class="verse">"The duration of the material universe is limited. It is manifested in cycles of kalpas and after a period of duration is dissolved."</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">06 // Comparative Commentary</span>
+        <h2>Modern Cosmologists on Puranic Timescales</h2>
+      </div>
+      <p>Reflections from physicists and astronomers comparing ancient cyclical cosmologies with modern deep-time scales.</p>
     </div>
 
-    <div class="scripture-ref">
-      <span class="title">Surya Siddhanta (Ancient Astronomy Text)</span>
-      <p class="verse">"The diameter of Earth is 1,600 yojanas (approx 12,800 km - remarkably accurate). The Moon is 51,566 yojanas from Earth. The Sun illuminates half of Earth and creates day and night."</p>
-    </div>
+    <div class="bento-grid">
+      <article class="bento-card bento-span-5 bento-row-2 commentary-featured">
+        <div class="commentary-photo">
+          <img src="https://bigthink.com/wp-content/uploads/2017/01/Web-Sagan.jpg" alt="Carl Sagan" loading="lazy" onerror="this.closest('.commentary-photo').style.display='none'">
+        </div>
+        <div class="commentary-body">
+          <blockquote class="bento-quote">
+            "The Hindu religion is the only one of the world's great faiths dedicated to the idea that the cosmos itself undergoes an immense, infinite number of deaths and rebirths, with time scales corresponding to modern scientific cosmology."
+            <strong>Carl Sagan</strong>
+          </blockquote>
+        </div>
+      </article>
 
-    <div class="scripture-ref">
-      <span class="title">Bhagavata Purana 3.11.19</span>
-      <p class="verse">"The duration of the material universe is limited. It is manifested in cycles of kalpas. After a period of duration, it is again dissolved."</p>
-    </div>
+      <article class="bento-card bento-span-7">
+        <blockquote class="bento-quote">
+          "Hindu cosmology's time-scale for the Earth and the universe is in consonance with modern scientific cosmology—roughly 4.6 billion years for the Earth and 13.8 billion years for the universe."
+          <strong>Dr. Subhash Kak</strong>
+        </blockquote>
+      </article>
 
-    <div class="scripture-ref">
-      <span class="title">Shiva Purana</span>
-      <p class="verse">"Time devours all beings. Even Brahma, Vishnu, and all gods are subject to time. But Lord Shiva, the eternal consciousness, is beyond time (Mahakala)."</p>
+      <article class="bento-card bento-span-7">
+        <blockquote class="bento-quote">
+          "It is not possible to read the Vedas, or the remarkable ideas of Indian cosmology, without feeling that these are much closer to modern physics than early European systems."
+          <strong>Arthur Eddington</strong>
+        </blockquote>
+      </article>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="modern-view fade-in">
-  <div class="content">
-    <h2>Modern Scientists on Hindu Cosmology</h2>
-    <div class="divider"></div>
-    <blockquote>
-      "The Hindu cosmology's time-scale for the Earth and the universe is in consonance with modern scientific cosmology. We know that the Earth is about 4.6 billion years old, and the universe is approximately 13.8 billion years old."
-      <strong>— Dr. Subhash Kak, Computer Scientist & Vedic Scholar</strong>
-    </blockquote>
-    <blockquote>
-      "It is not possible to read the Vedas, or the remarkable ideas of Indian cosmology, without feeling that these are much closer to modern physics than the early Greek or medieval European systems."  
-      <strong>— Arthur Eddington, British Astrophysicist</strong>
-    </blockquote>
-    <blockquote>
-      "The Hindu religion is the only one of the world's great faiths dedicated to the idea that the cosmos itself undergoes an immense, infinite number of deaths and rebirths. It's the only religion in which time scales correspond to those of modern scientific cosmology."  
-      <strong>— Carl Sagan, American Cosmologist</strong>
-    </blockquote>
-    <blockquote>
-      "The most remarkable feature of Hindu cosmology is its time scale. The Puranic view of the cosmos is very close to Big Bang cosmology in recognizing a cyclic universe."
-      <strong>— Dr. David Frawley, Vedic Scholar</strong>
-    </blockquote>
-  </div>
-  <img src="https://bigthink.com/wp-content/uploads/2017/01/Web-Sagan.jpg" alt="Carl Sagan" class="hero-img" loading="lazy">
-</section>
-
-<section class="current-age fade-in full-width">
-  <div class="content">
-    <h2>Where Are We Now in Cosmic Time?</h2>
-    <div class="divider"></div>
-    <div class="time-card">
-      <h3>📍 Our Current Position</h3>
-      <p><strong>Kalpa:</strong> Shveta Varaha Kalpa (White Boar Kalpa)<br>
-      <strong>Manvantara:</strong> 7th - Vaivasvata Manu<br>
-      <strong>Maha Yuga:</strong> 28th<br>
-      <strong>Yuga:</strong> Kali Yuga<br>
-      <strong>Year of Kali Yuga:</strong> 5,126 (as of 2024 CE)<br>
-      <strong>Years Remaining in Kali Yuga:</strong> 426,874 years</p>
+  <section class="panel">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">07 // Current Coordinates</span>
+        <h2>Position in Traditional Reckoning</h2>
+      </div>
     </div>
-    <p style="margin-top: 2rem;">We are currently in the early stages of Kali Yuga, which began on February 18, 3102 BCE at midnight (the moment Lord Krishna left the Earth). According to the <em>Brahma Vaivarta Purana</em>, after 5,000 years of Kali Yuga, a 10,000-year Golden Age of spiritual awakening will dawn, even within this dark age.</p>
-    <div class="scripture-ref">
-      <span class="title">Linga Purana</span>
-      <p class="verse">"At the end of Kali Yuga, Lord Kalki will incarnate to destroy evil and restore Dharma, ushering in the next Satya Yuga."</p>
+    <div class="epoch-table">
+      <div class="epoch-row"><span>Kalpa</span><strong>Shveta Varaha Kalpa</strong></div>
+      <div class="epoch-row"><span>Manvantara</span><strong>7th (Vaivasvata Manu)</strong></div>
+      <div class="epoch-row"><span>Maha Yuga</span><strong>28th</strong></div>
+      <div class="epoch-row"><span>Yuga</span><strong>Kali Yuga (Began 3102 BCE)</strong></div>
+      <div class="epoch-row"><span>Elapsed // Remaining</span><strong>~5,127 yrs elapsed // ~426,873 yrs remaining</strong></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Mega Footer (Dynamic) -->
-<div id="footer-placeholder"></div>
-  <script src="scripts.js"></script>
-  <!-- nav.js removed -->
+  <div id="footer-placeholder"></div>
   <script type="module" src="hindu.js"></script>
-
 </body>
 </html>

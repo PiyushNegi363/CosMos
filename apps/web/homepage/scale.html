@@ -3,233 +3,185 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Scale of the Universe | The CosMos</title>
-  
-  <link rel="stylesheet" href="main.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Cosmic Scale | CosMos</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  
-  <!-- Core Scripts -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="main.css?v=7">
+
   <script src="../assets/js/seo.js" defer></script>
   <script src="errorHandler.js" defer></script>
-  <script src="../assets/js/components.js" defer></script>
-  
-  <style>
-    .scale-hero {
-      background: radial-gradient(circle at center, rgba(125, 211, 252, 0.1) 0%, transparent 80%);
-      flex-direction: column;
-      text-align: center;
-      padding-top: 180px;
-      min-height: 70vh;
-    }
-    
-    .scale-container {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 50px 2rem 150px 2rem;
-    }
+  <script src="../assets/js/components.js?v=3" defer></script>
 
-    .scale-card {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
-      margin-bottom: 4rem;
-      backdrop-filter: blur(10px);
-      position: relative;
-      overflow: hidden;
+  <style>
+    .scale-ledger {
       display: flex;
       flex-direction: column;
-      transition: all 0.4s ease;
+      gap: 2.5rem;
     }
 
-    .scale-info { 
-      text-align: center; 
-      z-index: 2; 
-      padding: 3rem; 
-      display: flex; 
-      flex-direction: column; 
+    .scale-row {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      grid-template-rows: 1fr;
+      height: 360px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .scale-info {
+      padding: 2.25rem 2.5rem;
+      display: flex;
+      flex-direction: column;
       justify-content: center;
+      min-height: 0;
     }
-    
+
     .scale-info h2 {
-      font-family: var(--font-heading);
-      font-size: 3rem;
-      color: #fff;
-      margin-bottom: 0.5rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 0.75rem;
     }
-    .scale-info .size {
-      color: var(--accent1);
-      font-size: 1.2rem;
-      font-weight: 600;
-      letter-spacing: 1px;
+
+    .scale-metric {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text);
+      padding: 0.5rem 0;
       margin-bottom: 1rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
+
     .scale-info p {
-      color: rgba(255, 255, 255, 0.7);
-      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-size: 0.98rem;
       line-height: 1.7;
-      max-width: 600px;
-      margin: 0 auto;
     }
 
     .scale-visual {
-      height: 400px;
-      background: rgba(0, 0, 0, 0.4);
-      border-radius: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      position: relative;
+      height: 100%;
+      min-height: 0;
+      background: #000;
+      border-left: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 30px;
-    }
-
-    @media (min-width: 850px) {
-      .scale-card {
-        flex-direction: row;
-        min-height: 450px;
-        align-items: stretch;
-      }
-      .scale-card:nth-child(even) {
-        flex-direction: row-reverse;
-      }
-      .scale-info {
-        flex: 1;
-        text-align: left;
-        padding: 4rem;
-      }
-      .scale-info p {
-        margin: 0;
-      }
-      .scale-visual {
-        flex: 1.2;
-        height: auto;
-      }
     }
 
     .vis-galaxy-img {
       width: 100%;
       height: 100%;
+      max-height: 100%;
+      display: block;
       object-fit: cover;
-      border-radius: 20px;
     }
 
-    .vis-universe {
-      width: 100%; height: 100%;
-      background: url('https://www.transparenttextures.com/patterns/stardust.png');
-      background-color: #000;
-      position: relative;
+    .vis-contain {
+      object-fit: contain;
+      padding: 0.75rem;
+      box-sizing: border-box;
     }
-    .vis-universe::before {
-      content: ''; position: absolute; inset: 0;
-      background: radial-gradient(circle, transparent 0%, rgba(0,0,0,0.8) 100%);
-    }
-    
-    .scale-card::after {
-      content: '↓';
-      position: absolute;
-      bottom: -30px; left: 50%; transform: translateX(-50%);
-      font-size: 2rem; color: rgba(255,255,255,0.2);
-    }
-    .scale-card:last-child::after { display: none; }
 
+    @media (max-width: 850px) {
+      .scale-row {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 240px;
+        height: auto;
+      }
+      .scale-info {
+        padding: 1.75rem;
+      }
+      .scale-visual {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        height: 240px;
+      }
+    }
   </style>
 </head>
 <body>
-
-  <!-- Top Navigation (Dynamic) -->
   <div id="nav-placeholder"></div>
 
-  <header class="hero scale-hero animate-on-scroll">
-    <div class="hero-content">
-      <h1>Cosmic <br><span class="gradient-text">Scale</span></h1>
-      <p class="hero-desc">How small are we really? Scroll down to journey from the familiar size of our home planet all the way out to the boundaries of the observable universe.</p>
-    </div>
+  <header class="page-hero">
+    <span class="eyebrow">Measurements // Orders of Magnitude</span>
+    <h1>Cosmic Scale</h1>
+    <p class="hero-desc">Five reference frames spanning planetary, stellar, galactic, and cosmological distances from 12,742 kilometers to 93 billion light-years.</p>
   </header>
 
-  <section class="scale-container">
-    
-    <div class="scale-card animate-on-scroll">
-      <div class="scale-info">
-        <h2>1. The Earth</h2>
-        <div class="size">Diameter: 12,742 km</div>
-        <p>Our entire world. Every human being who has ever lived, every mountain, every ocean, all fits on this tiny blue marble suspended in a sunbeam.</p>
-      </div>
-      <div class="scale-visual">
-        <img src="image/Gemini_Generated_Image_r726n3r726n3r726.png" alt="The Earth" class="vis-galaxy-img">
-      </div>
-    </div>
+  <section class="panel">
+    <div class="scale-ledger">
 
-    <div class="scale-card animate-on-scroll">
-      <div class="scale-info">
-        <h2>2. The Sun</h2>
-        <div class="size">Diameter: 1.39 Million km</div>
-        <p>You could fit over 1 million Earths inside the Sun. Its immense gravity is what holds our entire solar system together.</p>
-      </div>
-      <div class="scale-visual">
-        <img src="image/same_as_this_202603250132.png" alt="The Sun" class="vis-galaxy-img">
-      </div>
-    </div>
+      <article class="scale-row">
+        <div class="scale-info">
+          <span class="eyebrow">Order 01 // Planetary</span>
+          <h2>The Earth</h2>
+          <div class="scale-metric">Diameter: 12,742 km</div>
+          <p>A rocky terrestrial world with a mean radius of 6,371 km—roughly one-hundredth the diameter of the Sun and the baseline reference for planetary mass and orbital distance (1 AU).</p>
+        </div>
+        <div class="scale-visual">
+          <img src="image/scale_earth.jpg" alt="NASA Blue Marble photograph of Earth" class="vis-galaxy-img vis-contain">
+        </div>
+      </article>
 
-    <div class="scale-card animate-on-scroll">
-      <div class="scale-info">
-        <h2>3. The Solar System</h2>
-        <div class="size">Diameter: ~18 Billion km (to the heliopause)</div>
-        <p>The Sun is reduced to a mere speck at the center. It takes light from the Sun over 4 hours just to reach Neptune.</p>
-      </div>
-      <div class="scale-visual">
-        <img src="image/solar_system_in_202603250135.png" alt="The Solar System" class="vis-galaxy-img">
-      </div>
-    </div>
+      <article class="scale-row">
+        <div class="scale-info">
+          <span class="eyebrow">Order 02 // Stellar</span>
+          <h2>The Sun</h2>
+          <div class="scale-metric">Diameter: 1,392,700 km</div>
+          <p>Containing 99.86% of the Solar System's total mass, the Sun spans roughly 109 Earth diameters across and exerts the gravitational field governing all planetary orbits.</p>
+        </div>
+        <div class="scale-visual">
+          <img src="image/scale_sun.jpg" alt="Solar Orbiter extreme ultraviolet view of the Sun with Earth to scale" class="vis-galaxy-img vis-contain">
+        </div>
+      </article>
 
-    <div class="scale-card animate-on-scroll">
-      <div class="scale-info">
-        <h2>4. The Milky Way Galaxy</h2>
-        <div class="size">Diameter: 100,000 Light-Years</div>
-        <p>Our Solar System is just one among 100 to 400 billion other star systems swirling in this massive, barred spiral galaxy.</p>
-      </div>
-      <div class="scale-visual">
-        <img src="image/Gemini_Generated_Image_atfheiatfheiatfh.png" alt="Milky Way Galaxy" class="vis-galaxy-img">
-      </div>
-    </div>
+      <article class="scale-row">
+        <div class="scale-info">
+          <span class="eyebrow">Order 03 // Heliospheric</span>
+          <h2>The Solar System</h2>
+          <div class="scale-metric">Heliopause: ~120 AU // Voyager 1 (Dec 2026): ~173.5 AU</div>
+          <p>Sunlight requires over 4 hours to reach Neptune at 30 AU and roughly 16.5 hours to cross the heliopause (~120 AU). As of late 2026, Voyager 1 has traveled beyond 173.5 AU—over one full light-day from Earth.</p>
+        </div>
+        <div class="scale-visual">
+          <img src="image/solar_system_in_202603250135.png" alt="The Solar System" class="vis-galaxy-img">
+        </div>
+      </article>
 
-    <div class="scale-card animate-on-scroll">
-      <div class="scale-info">
-        <h2>5. The Observable Universe</h2>
-        <div class="size">Diameter: 93 Billion Light-Years</div>
-        <p>The ultimate limit of human perception. It contains roughly 2 trillion galaxies. The Milky Way itself is now invisibly microscopic.</p>
-      </div>
-      <div class="scale-visual">
-        <img src="image/The_Observable_Universe_202603250147.png" alt="The Observable Universe" class="vis-galaxy-img">
-      </div>
-    </div>
+      <article class="scale-row">
+        <div class="scale-info">
+          <span class="eyebrow">Order 04 // Galactic</span>
+          <h2>The Milky Way Galaxy</h2>
+          <div class="scale-metric">Diameter: ~100,000 Light-Years</div>
+          <p>A barred spiral galaxy housing 100 to 400 billion stars. The Solar System orbits the galactic center at roughly 26,000 light-years out, completing one revolution every 230 million years.</p>
+        </div>
+        <div class="scale-visual">
+          <img src="image/scale_milky_way.jpg" alt="Milky Way galactic plane observed across the night sky" class="vis-galaxy-img">
+        </div>
+      </article>
 
+      <article class="scale-row">
+        <div class="scale-info">
+          <span class="eyebrow">Order 05 // Cosmological</span>
+          <h2>The Observable Universe</h2>
+          <div class="scale-metric">Diameter: ~93 Billion Light-Years</div>
+          <p>Defined by the comoving distance light has traveled since recombination alongside cosmic expansion, enclosing an estimated 2 trillion galaxies arranged along dark-matter filaments.</p>
+        </div>
+        <div class="scale-visual">
+          <img src="image/scale_universe.jpg" alt="2MASS All-Sky Survey map of local superclusters and cosmic structure" class="vis-galaxy-img vis-contain">
+        </div>
+      </article>
+
+    </div>
   </section>
 
-  <!-- Mega Footer (Dynamic) -->
   <div id="footer-placeholder"></div>
-
-  <script>
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-
-    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
-    
-    setTimeout(() => {
-      document.querySelectorAll('.animate-on-scroll').forEach(el => {
-        if(el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
-      });
-    }, 100);
-  </script>
-  <!-- nav.js removed -->
 </body>
 </html>

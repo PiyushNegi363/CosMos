@@ -3,212 +3,365 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Live Space Dashboard | The CosMos</title>
-  
-  <link rel="stylesheet" href="main.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Live Telemetry | CosMos</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  
-  <!-- Core Scripts -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="main.css?v=7">
+
   <script src="../assets/js/seo.js" defer></script>
   <script src="errorHandler.js" defer></script>
-  <script src="../assets/js/components.js" defer></script>
-  
+  <script src="../assets/js/components.js?v=3" defer></script>
+
   <style>
-    .dash-hero {
-      background: radial-gradient(circle at center, rgba(16, 185, 129, 0.15) 0%, transparent 60%);
-      flex-direction: column;
-      text-align: center;
-      padding-top: 180px;
-      min-height: 50vh;
-    }
-    
-    .dashboard-container {
-      max-width: 1200px;
-      margin: -50px auto 100px auto;
-      padding: 0 2rem;
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 2rem;
-      position: relative;
-      z-index: 10;
-    }
-    
-    .data-panel {
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 20px;
-      padding: 2.5rem;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-    }
-    
     .panel-header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 1rem;
-      margin-bottom: 2rem;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-      padding-bottom: 1rem;
+      margin-bottom: 1.4rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
     }
-    .panel-header i { font-size: 1.5rem; color: #34d399; }
-    .panel-header h2 { font-family: var(--font-heading); font-size: 1.8rem; margin: 0; }
-    
-    /* APOD Styling */
-    #apod-container { min-height: 400px; display: flex; flex-direction: column; gap: 1.5rem; }
-    #apod-image { width: 100%; border-radius: 12px; max-height: 500px; object-fit: cover; box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: none; }
-    #apod-title { font-family: var(--font-heading); font-size: 1.5rem; color: #fff; }
-    #apod-desc { font-size: 1rem; color: rgba(255,255,255,0.7); line-height: 1.7; }
-    .loading { align-self: center; justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 1rem; color: rgba(255,255,255,0.5); padding: 4rem 0; }
-    .spinner { border: 4px solid rgba(255,255,255,0.1); border-top: 4px solid #34d399; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
-    
-    /* ISS Telemetry */
-    .telemetry-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
-    .t-card { background: rgba(0,0,0,0.4); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(52, 211, 153, 0.2); }
-    .t-label { font-size: 0.85rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
-    .t-value { font-family: var(--font-heading); font-size: 1.8rem; color: #34d399; font-weight: 700; display: flex; align-items: baseline; gap: 0.5rem; }
-    .t-value span { font-size: 1rem; color: rgba(255,255,255,0.4); font-weight: 400; }
-    
-    /* Glow text */
-    .live-badge { background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.5); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; animation: pulseRed 2s infinite; margin-left: auto; }
-    
-    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    @keyframes pulseRed { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
 
-    @media (max-width: 900px) {
-      .dashboard-container { grid-template-columns: 1fr; }
+    .panel-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .status-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 2px;
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .status-tag.live {
+      border-color: var(--signal-ok);
+      color: var(--signal-ok);
+    }
+
+    #apod-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      flex: 1;
+    }
+    #apod-image {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: none;
+    }
+    #apod-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    #apod-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .loading-state {
+      padding: 3rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+    .spinner {
+      border: 2px solid var(--border);
+      border-top: 2px solid var(--accent);
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .iss-bento-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .iss-cell {
+      background: var(--bg);
+      padding: 1rem;
+    }
+    .t-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.35rem;
+    }
+    .t-value {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .t-value span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-left: 0.2rem;
+    }
+    .telemetry-note {
+      margin-top: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    .bento-stat-copy {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .voyager-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .voyager-sub {
+      background: var(--bg);
+      padding: 1rem;
+    }
+    .voyager-sub strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+    @media (max-width: 560px) {
+      .iss-bento-metrics,
+      .voyager-split {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-
-  <!-- Top Navigation (Dynamic) -->
   <div id="nav-placeholder"></div>
 
-  <header class="hero dash-hero animate-on-scroll">
-    <div class="hero-content">
-      <h1>Cosmic <br><span class="gradient-text" style="background: linear-gradient(135deg, #34d399, #10b981); -webkit-background-clip: text; background-clip: text;">Telemetry</span></h1>
-      <p class="hero-desc">Real-time data feeds from the International Space Station and daily astronomical imagery from NASA's public APIs.</p>
-    </div>
+  <header class="page-hero">
+    <span class="eyebrow">Observatory // Live Feeds</span>
+    <h1>Cosmic Telemetry</h1>
+    <p class="hero-desc">Live ISS orbital coordinates and NASA's Astronomy Picture of the Day.</p>
   </header>
 
-  <section class="dashboard-container">
-    
-    <!-- NASA APOD Panel -->
-    <div class="data-panel animate-on-scroll">
-      <div class="panel-header">
-        <i class="fa-solid fa-camera-retro"></i>
-        <h2>NASA Picture of the Day</h2>
-        <div class="live-badge" style="background: rgba(52,211,153,0.2); color: #34d399; border-color: rgba(52,211,153,0.5); animation: none;">LIVE API</div>
-      </div>
-      
-      <div id="apod-container">
-        <div id="apod-loading" class="loading">
-          <div class="spinner"></div>
-          <p>Connecting to NASA...</p>
-        </div>
-        <img id="apod-image" src="" alt="Astronomy Picture of the Day">
-        <h3 id="apod-title"></h3>
-        <p id="apod-desc"></p>
-      </div>
-    </div>
+  <section class="panel">
+    <div class="bento-grid">
 
-    <!-- ISS Telemetry Panel -->
-    <div class="data-panel animate-on-scroll" style="animation-delay: 0.2s;">
-      <div class="panel-header">
-        <i class="fa-solid fa-satellite"></i>
-        <h2>ISS Tracker</h2>
-        <div class="live-badge">LIVE</div>
-      </div>
-      
-      <div class="telemetry-grid">
-        <div class="t-card">
-          <div class="t-label">Velocity</div>
-          <div class="t-value" id="iss-vel">-- <span>km/h</span></div>
+      <!-- Bento Tile 1: NASA APOD (Span 7, 2 Rows) -->
+      <div class="bento-card bento-span-7 bento-row-2">
+        <div class="panel-header">
+          <h2>NASA Picture of the Day</h2>
+          <span class="bento-badge" id="apod-source-tag">NASA APOD</span>
         </div>
-        <div class="t-card">
-          <div class="t-label">Altitude</div>
-          <div class="t-value" id="iss-alt">-- <span>km</span></div>
-        </div>
-        <div class="t-card">
-          <div class="t-label">Latitude</div>
-          <div class="t-value" id="iss-lat">-- <span>°</span></div>
-        </div>
-        <div class="t-card">
-          <div class="t-label">Longitude</div>
-          <div class="t-value" id="iss-lon">-- <span>°</span></div>
-        </div>
-      </div>
-      <p style="margin-top: 1.5rem; font-size: 0.9rem; color: rgba(255,255,255,0.4); text-align: center;">Data updates every 3 seconds via WhereTheISS.at API.</p>
-    </div>
 
+        <div id="apod-container">
+          <div id="apod-loading" class="loading-state">
+            <div class="spinner"></div>
+            <span>Requesting NASA APOD feed...</span>
+          </div>
+          <img id="apod-image" src="" alt="Astronomy Picture of the Day">
+          <h3 id="apod-title"></h3>
+          <p id="apod-desc"></p>
+        </div>
+      </div>
+
+      <!-- Bento Tile 2: ISS Live Telemetry (Span 5) -->
+      <div class="bento-card bento-span-5">
+        <div>
+          <div class="panel-header">
+            <h2>ISS Position</h2>
+            <span class="bento-badge live"><span class="live-dot"></span>Live // 3s</span>
+          </div>
+
+          <div class="iss-bento-metrics">
+            <div class="iss-cell">
+              <span class="t-label">Velocity</span>
+              <span class="t-value" id="iss-vel">-- <span>km/h</span></span>
+            </div>
+            <div class="iss-cell">
+              <span class="t-label">Altitude</span>
+              <span class="t-value" id="iss-alt">-- <span>km</span></span>
+            </div>
+            <div class="iss-cell">
+              <span class="t-label">Latitude</span>
+              <span class="t-value" id="iss-lat">-- <span>deg</span></span>
+            </div>
+            <div class="iss-cell">
+              <span class="t-label">Longitude</span>
+              <span class="t-value" id="iss-lon">-- <span>deg</span></span>
+            </div>
+          </div>
+        </div>
+        <p class="telemetry-note">Source: WhereTheISS.at (NORAD 25544)</p>
+      </div>
+
+      <!-- Bento Tile 3: Voyager Interstellar Probes (Span 5) -->
+      <div class="bento-card bento-span-5">
+        <div>
+          <div class="panel-header">
+            <h2>Voyager Interstellar</h2>
+            <span class="bento-badge">Dec 2026</span>
+          </div>
+          <div class="voyager-split">
+            <div class="voyager-sub">
+              <span class="t-label">Voyager 1</span>
+              <strong>~173.5 AU</strong>
+              <p class="bento-stat-copy">1 light-day (~24h 02m signal)</p>
+            </div>
+            <div class="voyager-sub">
+              <span class="t-label">Voyager 2</span>
+              <strong>~145.5 AU</strong>
+              <p class="bento-stat-copy">~21.76B km (~20h 10m signal)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
   </section>
 
-  <!-- Mega Footer (Dynamic) -->
   <div id="footer-placeholder"></div>
 
   <script>
-    // Intersection Observer
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
+    function renderApodPlate({ imageUrl, title, description, sourceLabel }) {
+      const loadingEl = document.getElementById('apod-loading');
+      const img = document.getElementById('apod-image');
+      const titleEl = document.getElementById('apod-title');
+      const descEl = document.getElementById('apod-desc');
+      const tagEl = document.getElementById('apod-source-tag');
 
-    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
-    setTimeout(() => {
-      document.querySelectorAll('.animate-on-scroll').forEach(el => {
-        if(el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
-      });
-    }, 100);
-
-    // Fetch NASA APOD
-    async function fetchAPOD() {
-      try {
-        const response = await fetch('https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY');
-        const data = await response.json();
-        
-        document.getElementById('apod-loading').style.display = 'none';
-        
-        if (data.media_type === 'image') {
-          const img = document.getElementById('apod-image');
-          img.src = data.url;
-          img.style.display = 'block';
-        }
-        
-        document.getElementById('apod-title').textContent = data.title;
-        document.getElementById('apod-desc').textContent = data.explanation;
-        
-      } catch (err) {
-        document.getElementById('apod-loading').innerHTML = '<p style="color:#ef4444;">Failed to connect to NASA API. Target rate limit may be exceeded.</p>';
+      loadingEl.style.display = 'none';
+      if (imageUrl) {
+        img.src = imageUrl;
+        img.style.display = 'block';
       }
+      titleEl.textContent = title || 'Astronomy Picture of the Day';
+      descEl.textContent = description || '';
+      if (tagEl && sourceLabel) tagEl.textContent = sourceLabel;
     }
 
-    // Fetch ISS Telemetry
+    async function fetchAPOD() {
+      const cached = sessionStorage.getItem('cosmos_apod_cache');
+      if (cached) {
+        try {
+          const parsed = JSON.parse(cached);
+          if (parsed && parsed.imageUrl) {
+            renderApodPlate(parsed);
+            return;
+          }
+        } catch (_) { /* ignore cache parse error */ }
+      }
+
+      // Tier 1: Official NASA APOD endpoint
+      try {
+        const response = await fetch('https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY');
+        if (response.ok) {
+          const data = await response.json();
+          const imageUrl = data.media_type === 'image' ? data.url : data.thumbnail_url;
+          if (imageUrl && data.title) {
+            const payload = {
+              imageUrl,
+              title: data.title,
+              description: data.explanation || '',
+              sourceLabel: 'NASA APOD'
+            };
+            sessionStorage.setItem('cosmos_apod_cache', JSON.stringify(payload));
+            renderApodPlate(payload);
+            return;
+          }
+        }
+      } catch (_) { /* Fall through to NASA Image Library */ }
+
+      // Tier 2: Keyless NASA Image & Video Library API (no DEMO_KEY rate limit)
+      try {
+        const res = await fetch('https://images-api.nasa.gov/search?q=james%20webb%20nebula&media_type=image');
+        if (res.ok) {
+          const json = await res.json();
+          const items = (json.collection?.items || []).filter(
+            (it) => it.links?.[0]?.href && it.data?.[0]?.title
+          );
+          if (items.length > 0) {
+            const pick = items[new Date().getDate() % items.length];
+            const meta = pick.data[0];
+            const payload = {
+              imageUrl: pick.links[0].href,
+              title: meta.title,
+              description: (meta.description || '').replace(/<[^>]+>/g, ''),
+              sourceLabel: 'NASA Image Library'
+            };
+            sessionStorage.setItem('cosmos_apod_cache', JSON.stringify(payload));
+            renderApodPlate(payload);
+            return;
+          }
+        }
+      } catch (_) { /* Fall through to local archival plate */ }
+
+      // Tier 3: Local archival fallback
+      renderApodPlate({
+        imageUrl: 'image/right.jpg',
+        title: 'JWST Deep Field & Infrared Observatory Archive',
+        description: 'Live NASA APOD and Image Library endpoints are currently unreachable from this network. Displaying local JWST archival plate.',
+        sourceLabel: 'Local Archive'
+      });
+    }
+
     async function fetchISS() {
       try {
         const response = await fetch('https://api.wheretheiss.at/v1/satellites/25544');
+        if (!response.ok) return;
         const data = await response.json();
-        
+
         document.getElementById('iss-vel').innerHTML = `${Math.round(data.velocity).toLocaleString()} <span>km/h</span>`;
         document.getElementById('iss-alt').innerHTML = `${Math.round(data.altitude).toLocaleString()} <span>km</span>`;
-        document.getElementById('iss-lat').innerHTML = `${data.latitude.toFixed(4)} <span>°</span>`;
-        document.getElementById('iss-lon').innerHTML = `${data.longitude.toFixed(4)} <span>°</span>`;
+        document.getElementById('iss-lat').innerHTML = `${data.latitude.toFixed(4)} <span>deg</span>`;
+        document.getElementById('iss-lon').innerHTML = `${data.longitude.toFixed(4)} <span>deg</span>`;
       } catch (err) {
-        console.error("ISS Fetch Error", err);
+        console.error('ISS Fetch Error', err);
       }
     }
 
-    // Init
     fetchAPOD();
     fetchISS();
-    setInterval(fetchISS, 3000); // Polling every 3 seconds
+    setInterval(fetchISS, 3000);
   </script>
-  <!-- nav.js removed -->
 </body>
 </html>

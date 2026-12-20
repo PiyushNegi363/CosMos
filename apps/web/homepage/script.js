@@ -2,42 +2,9 @@ import * as THREE from 'three';
 import './errorHandler.js';
 
 // ================================
-// TOP NAVBAR & SCROLL EFFECTS
+// MINI PLANET SPECIMEN RENDERERS
 // ================================
-// Navigation is now handled by nav.js for global consistency
-
-// ================================
-// INTERSECTION OBSERVER (SCROLL ANIMATIONS)
-// ================================
-const observerOptions = {
-  root: null,
-  rootMargin: '0px',
-  threshold: 0.15
-};
-
-const observer = new IntersectionObserver((entries, obs) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      obs.unobserve(entry.target);
-    }
-  });
-}, observerOptions);
-
-document.querySelectorAll('.animate-on-scroll').forEach(el => {
-  observer.observe(el);
-});
-
-// ================================
-// SOLAR SYSTEM HERO EMBED
-// ================================
-// The solar system is now natively embedded in the Hero Section via an iframe (main.html).
-// Old Canvas placeholder and overlay popup logic has been removed to maximize performance.
-
-// ================================
-// MINI PLANET SLIDER (fixed + textured + visible)
-// ================================
-const miniCanvases = document.querySelectorAll(".mini-canvas");
+const miniCanvases = document.querySelectorAll('.mini-canvas');
 const loader = new THREE.TextureLoader();
 
 const planetTextures = {
@@ -51,85 +18,125 @@ const planetTextures = {
   neptune: 'https://raw.githubusercontent.com/jeromeetienne/threex.planets/master/images/neptunemap.jpg'
 };
 
-miniCanvases.forEach(canvas => {
-  const planet = canvas.dataset.planet || 'earth';
+const planetPages = {
+  mercury: '../system/mercury.html',
+  venus: '../system/venus.html',
+  earth: '../system/earth.html',
+  mars: '../system/mars.html',
+  jupiter: '../system/jupiter.html',
+  saturn: '../system/saturn.html',
+  uranus: '../system/uranus.html',
+  neptune: '../system/neptune.html'
+};
 
-  const width = canvas.clientWidth || 120;
-  const height = canvas.clientHeight || 120;
+const ringTextureUrl = 'https://raw.githubusercontent.com/jeromeetienne/threex.planets/master/images/saturnringcolor.jpg';
+
+function createPlanetaryRing(innerRadius, outerRadius, mapTex, opacity) {
+  const geo = new THREE.RingGeometry(innerRadius, outerRadius, 96);
+  const pos = geo.attributes.position;
+  const v3 = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v3.fromBufferAttribute(pos, i);
+    geo.attributes.uv.setXY(i, (v3.length() - innerRadius) / (outerRadius - innerRadius), 0.5);
+  }
+  const mat = new THREE.MeshStandardMaterial({
+    map: mapTex || null,
+    color: mapTex ? 0xffffff : 0xb9dce8,
+    transparent: true,
+    opacity,
+    side: THREE.DoubleSide,
+    roughness: 0.85
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.rotation.x = -Math.PI / 2;
+  return mesh;
+}
+
+miniCanvases.forEach((canvas) => {
+  const planet = canvas.dataset.planet || 'earth';
+  const isSaturn = planet === 'saturn';
+  const isUranus = planet === 'uranus';
+  const width = canvas.clientWidth || 132;
+  const height = canvas.clientHeight || 132;
 
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setSize(width, height);
-  renderer.setPixelRatio(window.devicePixelRatio);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-  camera.position.z = 2.8;
+  camera.position.z = isSaturn ? 3.9 : (isUranus ? 3.45 : 2.8);
 
   const ambient = new THREE.AmbientLight(0xffffff, 0.8);
   const point = new THREE.PointLight(0xffffff, 1.5);
   point.position.set(5, 3, 5);
   scene.add(ambient, point);
 
-  // planet mesh
-  const geometry = new THREE.SphereGeometry(1, 64, 64);
+  const radius = isSaturn ? 0.78 : (isUranus ? 0.82 : 1);
+  const planetGroup = new THREE.Group();
+  planetGroup.rotation.x = isSaturn ? 0.36 : (isUranus ? 0.25 : 0.3);
+  if (isSaturn) planetGroup.rotation.z = THREE.MathUtils.degToRad(26.7);
+  if (isUranus) planetGroup.rotation.z = THREE.MathUtils.degToRad(97.8);
+  scene.add(planetGroup);
+
+  const geometry = new THREE.SphereGeometry(radius, 64, 64);
   const material = new THREE.MeshStandardMaterial({
-    color: 0x888888,
+    color: 0xffffff,
     map: loader.load(planetTextures[planet], () => {
       renderer.render(scene, camera);
     })
   });
 
   const sphere = new THREE.Mesh(geometry, material);
-  sphere.rotation.x = 0.3;
-  scene.add(sphere);
+  planetGroup.add(sphere);
 
-  // animation loop
+  if (isSaturn) {
+    const ringTex = loader.load(ringTextureUrl, () => renderer.render(scene, camera));
+    planetGroup.add(createPlanetaryRing(radius * 1.3, radius * 2.0, ringTex, 0.92));
+  } else if (isUranus) {
+    planetGroup.add(createPlanetaryRing(radius * 1.34, radius * 1.66, null, 0.48));
+  }
+
+  let isVisible = true;
+  let rafId = null;
+
   function animate() {
-    requestAnimationFrame(animate);
+    if (!isVisible) {
+      rafId = null;
+      return;
+    }
+    rafId = requestAnimationFrame(animate);
     sphere.rotation.y += 0.004;
     renderer.render(scene, camera);
   }
 
-  // wait to ensure visibility
-  setTimeout(() => animate(), 200);
+  new IntersectionObserver(
+    (entries) => {
+      isVisible = entries[0].isIntersecting;
+      if (isVisible && rafId === null) animate();
+    },
+    { threshold: 0.01 }
+  ).observe(canvas);
 
-  // resize handler
+  animate();
+
+  let resizeRaf = null;
   new ResizeObserver(() => {
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
-    if (w > 0 && h > 0) {
-      renderer.setSize(w, h);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-    }
+    if (resizeRaf !== null) return;
+    resizeRaf = requestAnimationFrame(() => {
+      resizeRaf = null;
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (w > 0 && h > 0) {
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+    });
   }).observe(canvas);
 
-  // click event → go to planet page
-  canvas.addEventListener('click', () => {
-    const planetPages = {
-      mercury: '../system/mercury.html',
-      venus: '../system/venus.html',
-      earth: '../system/earth.html',
-      mars: '../system/mars.html',
-      jupiter: '../system/jupiter.html',
-      saturn: '../system/saturn.html',
-      uranus: '../system/uranus.html',
-      neptune: '../system/neptune.html'
-    };
+  const slide = canvas.closest('.slide') || canvas;
+  slide.addEventListener('click', () => {
     if (planetPages[planet]) window.location.href = planetPages[planet];
   });
 });
-
-const logoutBtn = document.getElementById('logoutBtn');
-if (logoutBtn) {
-  logoutBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-
-    localStorage.removeItem('user');
-    sessionStorage.clear();
-
-    alert('You have been logged out.');
-
-    window.location.href = '../index.html';
-  });
-}

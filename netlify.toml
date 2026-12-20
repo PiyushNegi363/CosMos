@@ -1,7 +1,27 @@
 [build]
-  # Tell Netlify that the frontend website lives in the apps/web/ directory
   base    = "apps/web"
-  
-  # The directory to publish is relative to the base directory. 
-  # Since it's raw HTML/CSS, the publish directory is the root of apps/web.
-  publish = "./"
+  publish = "."
+  command = ""
+
+[[redirects]]
+  from   = "/"
+  to     = "/homepage/main.html"
+  status = 301
+  force  = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options        = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy        = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/homepage/image/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
