@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="main.css?v=7">
+  <link rel="stylesheet" href="main.css?v=8">
 
   <script src="../assets/js/seo.js" defer></script>
   <script src="errorHandler.js" defer></script>
@@ -41,7 +41,7 @@
     </div>
     <div class="hero-3d-visual" style="background:#000;">
       <iframe id="heroSolarSystem" src="../system/solar.html?embed=true" title="Interactive 3D Solar System"></iframe>
-      <a href="../system/solar.html" target="_blank" class="btn-hero-expand">
+      <a href="../system/solar.html" class="btn-hero-expand">
         <i class="fa-solid fa-expand"></i> Full Viewport
       </a>
       <div class="hero-viewport-label">Interactive WebGL // Drag to Orbit</div>
@@ -118,46 +118,73 @@
         <span class="eyebrow">Section 02 // Planetary Plates</span>
         <h2>The Eight Worlds</h2>
       </div>
-      <p>Select any planet specimen to launch its dedicated 3D orbital inspection view.</p>
+      <div class="section-header-aside">
+        <p>Select any planet specimen to launch its dedicated 3D orbital inspection view.</p>
+        <a href="../system/solar.html" class="section-action-link">Open 3D Orrery <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
     </div>
     <div class="slider" id="slider">
       <div class="slide" data-planet="mercury">
-        <span class="slide-index">I // 0.39 AU</span>
+        <div class="slide-head">
+          <span class="slide-index">I // 0.39 AU</span>
+          <a href="../system/solar.html?focus=mercury#mercury" class="slide-orrery-link" title="Inspect Mercury in 3D Orrery">Orrery ↗</a>
+        </div>
         <canvas class="mini-canvas" data-planet="mercury"></canvas>
         <div class="slide-label">Mercury</div>
       </div>
       <div class="slide" data-planet="venus">
-        <span class="slide-index">II // 0.72 AU</span>
+        <div class="slide-head">
+          <span class="slide-index">II // 0.72 AU</span>
+          <a href="../system/solar.html?focus=venus#venus" class="slide-orrery-link" title="Inspect Venus in 3D Orrery">Orrery ↗</a>
+        </div>
         <canvas class="mini-canvas" data-planet="venus"></canvas>
         <div class="slide-label">Venus</div>
       </div>
       <div class="slide" data-planet="earth">
-        <span class="slide-index">III // 1.00 AU</span>
+        <div class="slide-head">
+          <span class="slide-index">III // 1.00 AU</span>
+          <a href="../system/solar.html?focus=earth#earth" class="slide-orrery-link" title="Inspect Earth in 3D Orrery">Orrery ↗</a>
+        </div>
         <canvas class="mini-canvas" data-planet="earth"></canvas>
         <div class="slide-label">Earth</div>
       </div>
       <div class="slide" data-planet="mars">
-        <span class="slide-index">IV // 1.52 AU</span>
+        <div class="slide-head">
+          <span class="slide-index">IV // 1.52 AU</span>
+          <a href="../system/solar.html?focus=mars#mars" class="slide-orrery-link" title="Inspect Mars in 3D Orrery">Orrery ↗</a>
+        </div>
         <canvas class="mini-canvas" data-planet="mars"></canvas>
         <div class="slide-label">Mars</div>
       </div>
       <div class="slide" data-planet="jupiter">
-        <span class="slide-index">V // 5.20 AU</span>
+        <div class="slide-head">
+          <span class="slide-index">V // 5.20 AU</span>
+          <a href="../system/solar.html?focus=jupiter#jupiter" class="slide-orrery-link" title="Inspect Jupiter in 3D Orrery">Orrery ↗</a>
+        </div>
         <canvas class="mini-canvas" data-planet="jupiter"></canvas>
         <div class="slide-label">Jupiter</div>
       </div>
       <div class="slide" data-planet="saturn">
-        <span class="slide-index">VI // 9.58 AU</span>
+        <div class="slide-head">
+          <span class="slide-index">VI // 9.58 AU</span>
+          <a href="../system/solar.html?focus=saturn#saturn" class="slide-orrery-link" title="Inspect Saturn in 3D Orrery">Orrery ↗</a>
+        </div>
         <canvas class="mini-canvas" data-planet="saturn"></canvas>
         <div class="slide-label">Saturn</div>
       </div>
       <div class="slide" data-planet="uranus">
-        <span class="slide-index">VII // 19.2 AU</span>
+        <div class="slide-head">
+          <span class="slide-index">VII // 19.2 AU</span>
+          <a href="../system/solar.html?focus=uranus#uranus" class="slide-orrery-link" title="Inspect Uranus in 3D Orrery">Orrery ↗</a>
+        </div>
         <canvas class="mini-canvas" data-planet="uranus"></canvas>
         <div class="slide-label">Uranus</div>
       </div>
       <div class="slide" data-planet="neptune">
-        <span class="slide-index">VIII // 30.1 AU</span>
+        <div class="slide-head">
+          <span class="slide-index">VIII // 30.1 AU</span>
+          <a href="../system/solar.html?focus=neptune#neptune" class="slide-orrery-link" title="Inspect Neptune in 3D Orrery">Orrery ↗</a>
+        </div>
         <canvas class="mini-canvas" data-planet="neptune"></canvas>
         <div class="slide-label">Neptune</div>
       </div>
@@ -251,6 +278,6 @@
 
   <div id="footer-placeholder"></div>
 
-  <script type="module" src="script.js?v=3"></script>
+  <script type="module" src="script.js?v=4"></script>
 </body>
 </html>

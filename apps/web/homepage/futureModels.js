@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mountModelViewport, addStarfield, createSoftParticleTexture } from '../assets/js/modelViewer.js';
+import { createRealisticSun } from '../assets/js/solarStar.js';
 
 // Deterministic 2D hash & multi-octave FBM noise for planetary terrain & hull maps
 function hash2d(x, y) {
@@ -726,109 +727,8 @@ function buildDysonSwarm({ scene, camera }) {
   camera.position.set(0, 2.0, 5.85);
   const stars = addStarfield(scene, 720);
 
-  // Animated GLSL Solar Photosphere & Convection Shader
-  const starUniforms = { uTime: { value: 0 } };
-  const starMat = new THREE.ShaderMaterial({
-    uniforms: starUniforms,
-    vertexShader: `
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
-      varying vec3 vLocalPos;
-      void main() {
-        vLocalPos = normalize(position);
-        vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        vNormal = normalize(normalMatrix * normal);
-        vViewDir = normalize(-mv.xyz);
-        gl_Position = projectionMatrix * mv;
-      }
-    `,
-    fragmentShader: `
-      uniform float uTime;
-      varying vec3 vNormal;
-      varying vec3 vViewDir;
-      varying vec3 vLocalPos;
-
-      float hash(vec3 p) {
-        p = fract(p * 0.3183099 + 0.1);
-        p *= 17.0;
-        return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
-      }
-      float noise3d(vec3 x) {
-        vec3 i = floor(x);
-        vec3 f = fract(x);
-        f = f * f * (3.0 - 2.0 * f);
-        return mix(
-          mix(mix(hash(i + vec3(0,0,0)), hash(i + vec3(1,0,0)), f.x),
-              mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
-          mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x),
-              mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y),
-          f.z
-        );
-      }
-      void main() {
-        float gran = noise3d(vLocalPos * 7.5 + uTime * 0.14) * 0.6 + noise3d(vLocalPos * 16.0 - uTime * 0.22) * 0.4;
-        float limb = pow(max(0.0, dot(vNormal, vViewDir)), 0.48);
-        vec3 col = mix(vec3(0.58, 0.18, 0.03), vec3(0.96, 0.62, 0.16), smoothstep(0.24, 0.64, gran));
-        col = mix(col, vec3(1.0, 0.96, 0.8), smoothstep(0.62, 0.88, gran));
-        col *= mix(0.45, 1.22, limb);
-        gl_FragColor = vec4(col, 1.0);
-      }
-    `
-  });
-  scene.add(new THREE.Mesh(new THREE.SphereGeometry(0.76, 48, 48), starMat));
-
-  // Soft Fresnel Corona
-  const corona = new THREE.Mesh(
-    new THREE.SphereGeometry(1.05, 32, 32),
-    new THREE.ShaderMaterial({
-      vertexShader: `
-        varying vec3 vNormal;
-        varying vec3 vViewDir;
-        void main() {
-          vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          vNormal = normalize(normalMatrix * normal);
-          vViewDir = normalize(-mv.xyz);
-          gl_Position = projectionMatrix * mv;
-        }
-      `,
-      fragmentShader: `
-        varying vec3 vNormal;
-        varying vec3 vViewDir;
-        void main() {
-          float rim = pow(max(0.0, 0.65 - dot(vNormal, vViewDir)), 2.8);
-          gl_FragColor = vec4(0.94, 0.62, 0.2, rim * 0.72);
-        }
-      `,
-      side: THREE.BackSide,
-      blending: THREE.AdditiveBlending,
-      transparent: true,
-      depthWrite: false
-    })
-  );
-  scene.add(corona);
-
-  // Magnetic Solar Prominence Loops
-  const promGroup = new THREE.Group();
-  const promMat = new THREE.MeshBasicMaterial({
-    color: 0xf97316,
-    transparent: true,
-    opacity: 0.72,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false
-  });
-  [
-    { lat: 0.28, lon: 0.4, span: 0.26, h: 0.96 },
-    { lat: -0.35, lon: 2.1, span: 0.3, h: 1.02 },
-    { lat: 0.18, lon: 4.1, span: 0.24, h: 0.94 },
-    { lat: -0.22, lon: 5.4, span: 0.28, h: 0.98 }
-  ].forEach((p) => {
-    const p1 = new THREE.Vector3().setFromSphericalCoords(0.74, Math.PI / 2 - p.lat, p.lon);
-    const pm = new THREE.Vector3().setFromSphericalCoords(p.h, Math.PI / 2 - (p.lat + 0.08), p.lon + p.span * 0.5);
-    const p2 = new THREE.Vector3().setFromSphericalCoords(0.74, Math.PI / 2 - p.lat, p.lon + p.span);
-    const curve = new THREE.CatmullRomCurve3([p1, pm, p2]);
-    promGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.012, 6, false), promMat));
-  });
-  scene.add(promGroup);
+  const sunObj = createRealisticSun(0.76, { flareScale: 1.15, sunName: 'HostStar' });
+  scene.add(sunObj.group);
 
   scene.add(new THREE.PointLight(0xfffbeb, 3.0, 35));
 
@@ -890,8 +790,8 @@ function buildDysonSwarm({ scene, camera }) {
   const posVec = new THREE.Vector3();
 
   return (elapsed, delta) => {
-    starUniforms.uTime.value = elapsed;
-    promGroup.rotation.y += delta * 0.06;
+    sunObj.update(elapsed);
+    sunObj.group.rotation.y += delta * 0.05;
     for (let i = 0; i < count; i++) {
       const o = orbiters[i];
       o.angle += o.speed * delta;

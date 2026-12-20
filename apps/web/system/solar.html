@@ -16,7 +16,7 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="solar.css?v=3">
+    <link rel="stylesheet" href="solar.css?v=5">
     <script>
       if (window.self !== window.top || new URLSearchParams(window.location.search).get('embed') === 'true') {
         document.documentElement.classList.add('embedded');
@@ -27,20 +27,25 @@
     <div id="container">
         <div id="loading">Initializing Solar System...</div>
         <div id="info">
-            <a href="../homepage/main.html" class="hud-back"><i class="fa-solid fa-arrow-left"></i> Return to Hub</a>
+            <div class="hud-nav">
+                <a href="../homepage/main.html" class="hud-back"><i class="fa-solid fa-arrow-left"></i> Return to Hub</a>
+                <a href="../homepage/main.html#planet-slider" class="hud-back">Eight Worlds</a>
+            </div>
             <h3>Solar System Orrery</h3>
-            <span class="hud-sub">Realtime Orbit // Scale 2026</span>
+            <span class="hud-sub">Orbit: Drag • Pan: Right-Drag • Fly: WASD / Q-E</span>
         </div>
         <button id="hudToggle" type="button" aria-label="Toggle HUD">HUD</button>
         <div id="selectedPlanet"></div>
         <div id="controls">
             <button id="resetView">Reset View</button>
             <button id="toggleOrbits">Hide Orbits</button>
-            <button id="toggleLabels">Show Labels</button>
+            <button id="toggleLabels">Hide Labels</button>
             <button id="toggleRotation">Pause Rotation</button>
+            <button id="cycleSpeed">Speed: 1x</button>
             <button id="toggleLighting">Realistic Lighting</button>
+            <button id="toggleInspector" style="display:none;">Hide Inspector</button>
         </div>
     </div>
-    <script type="module" src="solar.js?v=3"></script>
+    <script type="module" src="solar.js?v=8"></script>
 </body>
 </html>

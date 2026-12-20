@@ -90,11 +90,14 @@ miniCanvases.forEach((canvas) => {
   const sphere = new THREE.Mesh(geometry, material);
   planetGroup.add(sphere);
 
+  let ringMesh = null;
   if (isSaturn) {
     const ringTex = loader.load(ringTextureUrl, () => renderer.render(scene, camera));
-    planetGroup.add(createPlanetaryRing(radius * 1.3, radius * 2.0, ringTex, 0.92));
+    ringMesh = createPlanetaryRing(radius * 1.3, radius * 2.0, ringTex, 0.92);
+    planetGroup.add(ringMesh);
   } else if (isUranus) {
-    planetGroup.add(createPlanetaryRing(radius * 1.34, radius * 1.66, null, 0.48));
+    ringMesh = createPlanetaryRing(radius * 1.34, radius * 1.66, null, 0.48);
+    planetGroup.add(ringMesh);
   }
 
   let isVisible = true;
@@ -106,7 +109,8 @@ miniCanvases.forEach((canvas) => {
       return;
     }
     rafId = requestAnimationFrame(animate);
-    sphere.rotation.y += 0.004;
+    sphere.rotation.y += 0.002;
+    if (ringMesh) ringMesh.rotation.z += 0.0012;
     renderer.render(scene, camera);
   }
 
@@ -136,7 +140,24 @@ miniCanvases.forEach((canvas) => {
   }).observe(canvas);
 
   const slide = canvas.closest('.slide') || canvas;
-  slide.addEventListener('click', () => {
+  const orreryLink = slide.querySelector('.slide-orrery-link');
+  if (orreryLink) {
+    orreryLink.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+  }
+  slide.addEventListener('click', (e) => {
+    if (e.target.closest('.slide-orrery-link')) return;
     if (planetPages[planet]) window.location.href = planetPages[planet];
+  });
+});
+
+window.addEventListener('message', (event) => {
+  if (event.origin && event.origin !== 'null' && event.origin !== window.location.origin) return;
+  const data = event.data;
+  if (!data || data.type !== 'cosmos:planetClicked') return;
+  const key = typeof data.planet === 'string' ? data.planet.toLowerCase() : '';
+  document.querySelectorAll('.slider .slide').forEach((card) => {
+    card.classList.toggle('slide-active', key !== '' && card.dataset.planet === key);
   });
 });

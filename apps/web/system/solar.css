@@ -25,6 +25,14 @@ body {
     min-width: 220px;
 }
 
+.hud-nav {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
 .hud-back {
     display: inline-flex;
     align-items: center;
@@ -35,7 +43,6 @@ body {
     text-transform: uppercase;
     color: #a1a1aa;
     text-decoration: none;
-    margin-bottom: 8px;
 }
 .hud-back:hover {
     color: #e09f3e;
@@ -99,20 +106,33 @@ button:hover {
 
 /* Planet Labels */
 .planet-label {
-    position: absolute;
+    position: fixed;
+    top: 0;
+    left: 0;
     color: #f4f4f5;
     font-family: 'IBM Plex Mono', monospace;
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    pointer-events: none;
+    pointer-events: auto;
+    cursor: pointer;
     background: rgba(17, 17, 21, 0.92);
     padding: 3px 8px;
     border-radius: 2px;
     border: 1px solid #27272e;
-    opacity: 1;
-    transform: translate(-50%, -150%);
+    will-change: transform;
+    white-space: nowrap;
+}
+.planet-label:hover {
+    border-color: #e09f3e;
+    color: #e09f3e;
+}
+
+html.embedded .planet-label,
+body.embedded .planet-label {
+    pointer-events: none;
+    cursor: default;
 }
 
 #loading {
@@ -137,7 +157,7 @@ button:hover {
     padding: 16px 18px;
     border-radius: 4px;
     z-index: 100;
-    width: 268px;
+    width: 286px;
     border: 1px solid #27272e;
     opacity: 0;
     visibility: hidden;
@@ -149,6 +169,13 @@ button:hover {
     visibility: visible;
 }
 
+.inspector-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
 .inspector-kicker {
     display: block;
     font-family: 'IBM Plex Mono', monospace;
@@ -157,6 +184,23 @@ button:hover {
     text-transform: uppercase;
     color: #a1a1aa;
     margin-bottom: 4px;
+}
+
+.inspector-close {
+    background: transparent;
+    border: 1px solid #27272e;
+    border-radius: 3px;
+    color: #a1a1aa;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    line-height: 1;
+    padding: 3px 7px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+.inspector-close:hover {
+    border-color: #e09f3e;
+    color: #e09f3e;
 }
 
 #selectedPlanet h3 {
@@ -182,7 +226,7 @@ button:hover {
     border-bottom: 1px solid #1f1f25;
     font-variant-numeric: tabular-nums;
 }
-#selectedPlanet p:last-child {
+#selectedPlanet p:last-of-type {
     border-bottom: none;
     padding-bottom: 2px;
 }
@@ -190,6 +234,42 @@ button:hover {
 #selectedPlanet p strong {
     color: #e09f3e;
     font-weight: 500;
+}
+
+.inspector-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #27272e;
+}
+
+.inspector-btn {
+    flex: 1;
+    text-align: center;
+    background: #0a0a0c;
+    border: 1px solid #27272e;
+    border-radius: 3px;
+    color: #a1a1aa;
+    padding: 7px 8px;
+    text-decoration: none;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+.inspector-btn:hover {
+    border-color: #e09f3e;
+    color: #e09f3e;
+}
+.inspector-btn-primary {
+    border-color: #e09f3e;
+    color: #e09f3e;
+}
+.inspector-btn-primary:hover {
+    background: rgba(224, 159, 62, 0.12);
 }
 
 /* Mobile Collapse Toggle */
