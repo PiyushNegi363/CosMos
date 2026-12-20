@@ -1,0 +1,188 @@
+/* Shared Planet Inspection Spatial HUD — Minimalist System */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background-color: #050507;
+  font-family: 'IBM Plex Sans', sans-serif;
+  color: #f4f4f5;
+}
+
+canvas {
+  display: block;
+  outline: none;
+}
+
+.exit-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 100;
+  background: rgba(17, 17, 21, 0.92);
+  border: 1px solid #27272e;
+  border-radius: 4px;
+  padding: 8px 13px;
+  color: #a1a1aa;
+  text-decoration: none;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.exit-btn:hover {
+  border-color: #e09f3e;
+  color: #e09f3e;
+}
+
+.hud-mobile-toggle {
+  display: none;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 120;
+  background: rgba(17, 17, 21, 0.92);
+  border: 1px solid #27272e;
+  border-radius: 4px;
+  padding: 8px 13px;
+  color: #f4f4f5;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.hud-mobile-toggle:hover {
+  border-color: #e09f3e;
+  color: #e09f3e;
+}
+
+#ui-panel {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: rgba(17, 17, 21, 0.92);
+  border: 1px solid #27272e;
+  border-radius: 4px;
+  padding: 18px 20px;
+  color: #f4f4f5;
+  width: 288px;
+  max-width: calc(100vw - 40px);
+  z-index: 100;
+}
+
+#ui-panel h2 {
+  margin: 0 0 10px 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 26px;
+  font-weight: 500;
+  color: #f4f4f5;
+}
+
+.info-desc {
+  font-size: 12.5px;
+  color: #a1a1aa;
+  line-height: 1.55;
+  margin: 0 0 14px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #27272e;
+}
+
+#ui-panel p {
+  margin: 0;
+  padding: 7px 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a1a1aa;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #1f1f25;
+  font-variant-numeric: tabular-nums;
+}
+
+#ui-panel p strong {
+  font-weight: 500;
+  color: #e09f3e;
+}
+
+.controls-group {
+  margin-top: 14px;
+}
+
+.controls-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: #e4e4e7;
+  margin-bottom: 8px;
+}
+
+.controls-group input[type="checkbox"] {
+  accent-color: #e09f3e;
+}
+
+.btn-action {
+  background: #0a0a0c;
+  border: 1px solid #27272e;
+  border-radius: 3px;
+  color: #a1a1aa;
+  padding: 8px 12px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 6px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.btn-action:hover {
+  border-color: #e09f3e;
+  color: #e09f3e;
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  background: #0a0a0c;
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #a1a1aa;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: opacity 0.6s ease;
+}
+
+@media (max-width: 768px) {
+  .hud-mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+  body.hud-collapsed #ui-panel {
+    display: none;
+  }
+  #ui-panel {
+    width: auto;
+    right: 20px;
+    left: 20px;
+    bottom: 16px;
+    padding: 14px 16px;
+  }
+}
